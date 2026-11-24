@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\input{preambule}
+\hypersetup{pdftitle={Problème 1. Meneur, suiveur et menace d'entrée : correction}}
+\begin{document}
+
+\entete{Correction}{Problème 1. Meneur, suiveur et menace d'entrée}{Organisation industrielle : Stackelberg avec coût fixe d'entrée}
+
+Posons $M=100-c=90$. Avec $P=100-Q$ et $c=10$, le profit de la firme $i$ est
+$\pi_i=(M-q_i-q_j)\,q_i$.
+
+\section*{Question 1. Cournot}
+La firme $i$ maximise $(90-q_i-q_j)q_i$. La condition du premier ordre est
+$90-2q_i-q_j=0$ et la condition du second ordre ($-2<0$) est vérifiée. Donc
+$$BR_i(q_j)=\frac{90-q_j}{2}.$$
+À l'équilibre symétrique $q=(90-q)/2$, donc $q^C_1=q^C_2=30$.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+ & $Q$ & $P$ & $\pi_i$ & $CS$ & $W$ \\
+\midrule
+Cournot & $60$ & $40$ & $900$ & $1\,800$ & $3\,600$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Détail : $\pi_i=(40-10)\times30=900$, $CS=60^2/2=1\,800$, $W=1\,800+2\times900=3\,600$.
+
+\section*{Question 2. Stackelberg}
+\textbf{(a)} Le suiveur voit $q_1$ et résout le même programme que dans Cournot, avec
+$q_1$ donné :
+$$BR_2(q_1)=\frac{90-q_1}{2}.$$
+
+\textbf{(b)} Le meneur remplace $q_2$ par $BR_2(q_1)$ dans son profit :
+$$\pi_1(q_1)=\Big(90-q_1-\frac{90-q_1}{2}\Big)q_1=\frac{(90-q_1)\,q_1}{2}.$$
+Condition du premier ordre : $\dfrac{90-2q_1}{2}=0$, donc $q_1^S=45$. La condition du
+second ordre ($-1<0$) est vérifiée.
+
+\textbf{(c)} Le suiveur répond $q_2^S=(90-45)/2=22{,}5$. Donc $Q=67{,}5$ et
+$P=32{,}5$. Profits : $\pi_1=(32{,}5-10)\times45=1\,012{,}5$ et
+$\pi_2=22{,}5\times22{,}5=506{,}25$. Surplus : $CS=67{,}5^2/2=2\,278{,}125$.
+Bien-être : $W=2\,278{,}125+1\,012{,}5+506{,}25=3\,796{,}875$.
+
+\textbf{Équilibre parfait en sous-jeux :} le meneur produit $45$ ; le suiveur produit
+$(90-q_1)/2$ pour \emph{chaque} $q_1$, y compris ceux que le meneur ne joue pas.
+
+\textbf{(d)} Comparaison.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & $q_1$ & $q_2$ & $\pi_1$ & $\pi_2$ & $CS$ & $W$ \\
+\midrule
+Cournot & $30$ & $30$ & $900$ & $900$ & $1\,800$ & $3\,600$ \\
+Stackelberg & $45$ & $22{,}5$ & $1\,012{,}5$ & $506{,}25$ & $2\,278{,}125$ & $3\,796{,}875$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Le meneur gagne $112{,}5$ (+$12{,}5~\%$). Le suiveur perd $393{,}75$ ($-43{,}75~\%$).
+Le prix passe de $40$ à $32{,}5$, le surplus des consommateurs augmente de
+$478{,}125$ et le bien-être de $196{,}875$ (+$5{,}5~\%$) : ici, les profits perdus
+sont plus que compensés par le gain des consommateurs.
+
+\emph{Pourquoi $q_1^S>q^C$.} Les quantités sont des substituts stratégiques : la pente
+de $BR_2$ est $-1/2$. Une unité de plus produite par le meneur fait baisser la réponse
+du suiveur d'une demi-unité. Dans Cournot, le meneur ignore cet effet, car il prend
+$q_2$ comme donné. Ici il le compte, donc son profit marginal est plus élevé et il
+produit plus. Avec ces coûts identiques, $q_1^S=45$ est aussi la quantité d'un monopole
+($\max(90-q)q$ donne $q=45$) : le meneur se comporte en monopole sur la demande
+résiduelle, et le suiveur s'ajuste.
+
+\section*{Question 3. Un équilibre de Nash qui n'est pas parfait}
+Le profil proposé : $q_1=30$ ; $q_2(30)=30$ et $q_2(q_1)=\max(0,\,90-q_1)$ si
+$q_1\ne30$.
+
+\emph{Le suiveur ne dévie pas.} Le suiveur joue $30$ face à $q_1=30$, ce qui est sa
+meilleure réponse ($BR_2(30)=30$). Sa stratégie hors de ce chemin n'affecte pas son gain.
+
+\emph{Le meneur ne dévie pas.} S'il joue $q_1\ne30$ (avec $q_1\le90$), le suiveur
+répond $90-q_1$, donc $Q=90$, $P=10=c$ et $\pi_1=0$. Dévier rapporte $0<900$. S'il
+joue $q_1>90$, $P<10$ et $\pi_1<0$.
+
+C'est donc un équilibre de Nash, de gains $(900\,;\,900)$ : le résultat de Cournot.
+
+\emph{Pourquoi il n'est pas parfait.} Si le meneur joue $q_1=45$, la stratégie du
+suiveur lui prescrit $q_2=45$, ce qui donne $Q=90$, $P=10$ et $\pi_2=0$. Sa meilleure
+réponse est $22{,}5$, qui lui rapporte $506{,}25$. La menace « j'inonde le marché si tu
+produis plus » n'est pas exécutée par un suiveur rationnel une fois $q_1$ observé. Le
+raisonnement à rebours l'élimine : c'est la même logique que la menace de combattre
+dans le jeu d'entrée.
+
+\section*{Question 4. La valeur de l'engagement}
+Si le meneur peut modifier $q_1$ après avoir vu $q_2$, il joue sa meilleure réponse à
+$q_2$ : le choix n'est plus engageant. Le suiveur le sait et anticipe cette
+révision ; l'équilibre redevient Cournot, $(30\,;\,30)$. L'engagement vaut donc, pour le
+meneur, $1\,012{,}5-900=112{,}5$. Il ne vaut que parce que $q_1$ est irréversible et
+observé.
+
+\section*{Question 5. Un coût fixe d'entrée}
+
+\textbf{(a)} Si la firme $2$ entre, elle choisit $BR_2(q_1)=(90-q_1)/2$ et son profit
+avant coût fixe est $\big((90-q_1)/2\big)^2$. Elle entre si, et seulement si,
+$$\Big(\frac{90-q_1}{2}\Big)^2>F\iff q_1<90-2\sqrt F.$$
+La plus petite quantité qui dissuade est donc $q_1^d(F)=90-2\sqrt F$ (le suiveur est
+indifférent et reste dehors). Le prix est alors $100-q_1^d$ et le profit du meneur est
+$$\pi_1^d(F)=\big(90-q_1^d\big)\,q_1^d=2\sqrt F\,\big(90-2\sqrt F\big).$$
+Cette formule vaut tant que $q_1^d\ge45$, \ie{} $F\le506{,}25$. Au-delà, le meneur
+joue $45$ et le suiveur n'entre de toute façon pas : l'entrée est \emph{bloquée} et le
+meneur obtient $2\,025$.
+
+\textbf{(b)} Accommoder rapporte $1\,012{,}5$ au meneur, quel que soit $F$ (le suiveur
+entre tant que $506{,}25>F$).
+\begin{itemize}
+\item $F=25$ : $q_1^d=90-10=80$ et $\pi_1^d=10\times80=800<1\,012{,}5$. Le meneur
+  \textbf{accommode} : $q_1=45$, $q_2=22{,}5$. Le suiveur gagne $506{,}25-25=481{,}25$.
+\item $F=400$ : $q_1^d=90-40=50$ et $\pi_1^d=40\times50=2\,000>1\,012{,}5$. Le meneur
+  \textbf{dissuade} : il produit $50$, au-dessus des $45$ qui maximiseraient son profit
+  si le suiveur n'existait pas. À $q_1=45$, le suiveur gagnerait
+  $506{,}25-400>0$ et entrerait.
+\end{itemize}
+
+\textbf{(c)} Posons $s=\sqrt F$. Dissuader rapporte $\pi_1^d=180s-4s^2$, croissant en
+$s$ pour $s<22{,}5$. L'égalité avec $1\,012{,}5$ donne $4s^2-180s+1\,012{,}5=0$, d'où
+$$s^*=\frac{180-\sqrt{16\,200}}{8}=\frac{45}{4}\,(2-\sqrt2)\approx6{,}59,
+\qquad F^*=s^{*2}\approx43{,}4.$$
+Le meneur dissuade pour $F\ge F^*\approx43{,}4$ (entrée bloquée au-delà de
+$506{,}25$) et accommode en dessous. La racine plus grande n'est pas retenue : elle
+donne $s>22{,}5$, hors du domaine de la formule.
+
+\textbf{(d)} Pour $F=400$ :
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+ & $Q$ & $P$ & $CS$ & Profits & $W$ \\
+\midrule
+Dissuasion & $50$ & $50$ & $1\,250$ & $2\,000$ & $3\,250$ \\
+Accommodement & $67{,}5$ & $32{,}5$ & $2\,278{,}125$ & $1\,012{,}5+106{,}25$ & $3\,396{,}875$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Dans le second cas, le suiveur gagne $506{,}25-400=106{,}25$ après le coût fixe.
+La dissuasion fait perdre $146{,}875$ de bien-être ($-4{,}3~\%$). Les consommateurs
+perdent $1\,028{,}125$ de surplus et le prix monte de $32{,}5$ à $50$. Le profit
+supplémentaire du meneur ($2\,000-1\,012{,}5$) ne compense pas cette perte.
+
+\begin{resultat}
+\textbf{Ce que ça dit.} Un engagement observé sur la quantité donne un avantage au
+premier joueur, et un coût fixe d'entrée peut le transformer en arme de dissuasion :
+le meneur produit \emph{plus} que son optimum de monopole pour rendre l'entrée
+non rentable.
+
+\textbf{Ce que ça ne dit pas.} Les chiffres reposent sur une demande linéaire, des
+coûts identiques et la concurrence en quantités. Avec des prix (compléments
+stratégiques), le signe de l'avantage du premier joueur peut changer. Le calcul de
+bien-être ignore l'effet de l'entrée sur la variété ou l'innovation. L'écart de
+$146{,}875$ vaut pour $F=400$, pas en général.
+\end{resultat}
+
+\end{document}

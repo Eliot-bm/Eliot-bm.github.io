@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+\input{preambule}
+\hypersetup{pdftitle={Problème 3. L'impôt sur le capital que l'on promet de ne pas lever : énoncé}}
+\begin{document}
+
+\entete{Énoncé}{Problème 3. L'impôt sur le capital que l'on promet de ne pas lever}{Économie publique : inconsistance temporelle de la fiscalité du capital}
+
+\section*{D'où vient ce modèle}
+Une machine déjà installée ne peut plus partir : pour un État, c'est une base fiscale
+parfaite. Kydland et Prescott (1977) ont vu que cela crée un piège. Avant que le
+capital soit installé, l'État voudrait promettre un impôt faible pour attirer
+l'investissement. Après, il a intérêt à le relever. Les investisseurs le savent, et
+n'investissent pas sur la foi de la promesse. C'est la structure d'une menace non
+crédible, ici retournée : c'est une \emph{promesse} qui n'est pas crédible. Ce
+problème la traite par l'optimisation : programme du ménage, programme de l'État,
+et ce que vaut un engagement.
+
+\section*{Le modèle}
+Deux joueurs : un ménage-entrepreneur et l'État. L'ordre des coups est le suivant.
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.6em,itemsep=.1em]
+\item L'État annonce un taux d'imposition $\tau^a$ (une simple annonce, sauf mention
+  contraire).
+\item Le ménage installe un capital $K\ge0$ au coût $\rho K$, avec $\rho=2$. Il
+  anticipe un taux $\tau^e$. Le capital produit $F(K)=7K-\tfrac12K^2$.
+\item L'État fixe le taux effectif $\tau\in[0,\bar\tau]$ sur le revenu $F(K)$, avec
+  $\bar\tau=\tfrac35$.
+\end{enumerate}
+Le ménage reçoit $(1-\tau)F(K)-\rho K$. Pour l'État, un euro de recette publique vaut
+$\gamma=2$ euros de revenu privé. Son objectif est
+$$W=\underbrace{(1-\tau)F(K)-\rho K}_{\text{ménage}}+\gamma\,\underbrace{\tau F(K)}_{\text{recette}}
+=F(K)\,(1+\tau)-\rho K.$$
+
+\section*{Questions}
+\begin{enumerate}
+\item \textbf{Le ménage.} Le ménage choisit $K$ en anticipant le taux $\tau^e$.
+  \begin{enumerate}
+  \item Écrire et résoudre sa condition du premier ordre. Donner $K(\tau^e)$ et la
+    condition sur $\tau^e$ pour que $K>0$.
+  \item Calculer $K$ pour $\tau^e=0$, $\tau^e=\tfrac37$ et $\tau^e=\tfrac35$.
+  \end{enumerate}
+
+\item \textbf{L'État qui s'engage} (solution de Ramsey). L'État choisit $\tau$ avant que
+  le ménage installe $K$, et ne peut plus le changer. Le ménage observe $\tau$ et
+  répond par $K(\tau)$.
+  \begin{enumerate}
+  \item Montrer que $F(K(\tau))=\tfrac12\Big[49-\dfrac{4}{(1-\tau)^2}\Big]$ et écrire
+    $W(\tau)$.
+  \item Montrer que $W'(\tau)=F(K(\tau))-\dfrac{8\tau}{(1-\tau)^3}$. Poser $m=1-\tau$ et
+    ramener l'équation $W'(\tau)=0$ à $49m^3+12m-16=0$.
+  \item Vérifier que $m=\tfrac47$ est racine, qu'elle est unique, et donner $\tau$,
+    $K$ et $W$.
+  \end{enumerate}
+
+\item \textbf{L'État sans engagement.} L'État choisit $\tau$ \emph{après} avoir vu $K$.
+  \begin{enumerate}
+  \item Montrer que, à $K>0$ donné, $W$ croît avec $\tau$. En déduire $\tau$.
+  \item Le ménage a des anticipations rationnelles. Donner $K$, $W$, le gain du ménage
+    et la recette.
+  \item Comparer trois situations : pas d'impôt, engagement, absence d'engagement.
+  \end{enumerate}
+
+\item \textbf{Une annonce ne suffit pas.} L'État annonce $\tau^a=\tfrac37$ et le ménage
+  installe $K=\tfrac72$. Que fait l'État à l'étape 3 ? Quel est son gain à dévier ?
+  Ce profil est-il un équilibre de Nash ? En quoi diffère-t-il du jeu d'entrée du cours,
+  où la menace n'est pas exécutée sur le chemin joué ?
+
+\item \textbf{Une règle de droit.} Avant l'étape 2, une loi fixe le plafond $\bar\tau$
+  (l'État ne peut pas le dépasser). Quel plafond l'État choisit-il, et qu'obtient-il ?
+  Pourquoi cela fonctionne alors qu'une annonce ne fonctionne pas ?
+
+\item \textbf{Quand le problème disparaît.} On suppose $\gamma=1$ (un euro public vaut un
+  euro privé). Que devient la décision de l'État à l'étape 3 ? Quel taux est optimal ?
+  Y a-t-il encore inconsistance temporelle ?
+\end{enumerate}
+
+\section*{Repères}
+Kydland, F. et Prescott, E. (1977), « Rules Rather than Discretion: The Inconsistency
+of Optimal Plans », \emph{Journal of Political Economy} 85(3).
+
+\end{document}

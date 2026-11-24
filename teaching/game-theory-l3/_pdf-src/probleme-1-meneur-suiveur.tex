@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\input{preambule}
+\hypersetup{pdftitle={Problème 1. Meneur, suiveur et menace d'entrée : énoncé}}
+\begin{document}
+
+\entete{Énoncé}{Problème 1. Meneur, suiveur et menace d'entrée}{Organisation industrielle : Stackelberg avec coût fixe d'entrée}
+
+\section*{D'où vient ce modèle}
+Cournot (1838) fait choisir les quantités en même temps. Stackelberg (1934) pose une
+autre question : que change le fait qu'une firme produise \emph{avant} l'autre et que
+son choix soit observé ? La réponse est la même que dans les exercices du cours : un
+choix irréversible et observé modifie ce que l'adversaire juge optimal. Dixit (1980) a
+poussé l'idée plus loin : une firme peut choisir sa production pour décourager
+l'entrée. Ce problème suit ces trois étapes avec les outils de l'optimisation :
+fonctions de meilleure réponse, conditions du premier ordre, programme du meneur.
+
+\section*{Le modèle}
+Deux firmes, $1$ et $2$, vendent un bien homogène. La demande inverse est
+$P(Q)=100-Q$ avec $Q=q_1+q_2$. Le coût marginal est constant et vaut $c=10$ pour les
+deux firmes. Le profit de la firme $i$ est $\pi_i=(P-c)\,q_i$, sauf mention contraire.
+Le surplus des consommateurs est $CS=Q^2/2$ et le bien-être est
+$W=CS+\pi_1+\pi_2$.
+
+\section*{Questions}
+\begin{enumerate}
+\item \textbf{Cournot.} Les firmes choisissent $q_1$ et $q_2$ simultanément.
+  Déterminer les fonctions de meilleure réponse, l'équilibre de Nash, les profits, le
+  surplus des consommateurs et le bien-être.
+
+\item \textbf{Stackelberg.} La firme $1$ (le meneur) choisit $q_1$. La firme $2$ (le
+  suiveur) observe $q_1$, puis choisit $q_2$.
+  \begin{enumerate}
+  \item Écrire la meilleure réponse du suiveur à $q_1$.
+  \item Écrire le programme du meneur, qui anticipe cette réponse. Écrire et résoudre
+    sa condition du premier ordre.
+  \item Donner l'équilibre parfait en sous-jeux, les profits, le surplus et le
+    bien-être.
+  \item Comparer à la question 1. Qui gagne, qui perd, de combien ? Pourquoi le
+    meneur produit-il plus que dans l'équilibre de Cournot ?
+  \end{enumerate}
+
+\item \textbf{Une menace non crédible.} On regarde le jeu séquentiel de la question 2
+  en forme stratégique : une stratégie du meneur est une quantité $q_1$, une stratégie
+  du suiveur est une fonction $q_2(\cdot)$ qui associe une quantité à chaque $q_1$.
+  Montrer que le profil où le meneur produit $q_1=30$ et où le suiveur produit $30$ si
+  $q_1=30$ et $90-q_1$ sinon (et $0$ si $q_1>90$) est un équilibre de Nash. Pourquoi
+  n'est-il pas parfait en sous-jeux ?
+
+\item \textbf{La valeur de l'engagement.} Que devient l'équilibre si le meneur peut
+  changer $q_1$ après avoir vu $q_2$ ? Combien vaut, pour lui, la possibilité de
+  s'engager ?
+
+\item \textbf{Un coût fixe d'entrée.} La firme $2$ paie un coût fixe $F>0$ si, et
+  seulement si, elle produit ($q_2>0$). Si son profit net est nul, elle ne produit pas.
+  Le meneur peut \emph{accommoder} (jouer sa quantité de la question 2) ou
+  \emph{dissuader} (choisir $q_1$ assez grand pour que le suiveur reste dehors).
+  \begin{enumerate}
+  \item Montrer que la firme $2$ produit si, et seulement si,
+    $q_1<90-2\sqrt F$. En déduire la plus petite quantité dissuasive $q_1^d(F)$ et le
+    profit du meneur quand il dissuade.
+  \item Pour $F=25$, que choisit le meneur ? Même question pour $F=400$.
+  \item Pour quelles valeurs de $F$ dissuader est-il plus rentable qu'accommoder ?
+    Donner le seuil à $0{,}1$ près.
+  \item Pour $F=400$, comparer le bien-être quand le meneur dissuade et quand il
+    accommode (le suiveur paie alors $F$). La dissuasion, rentable pour le meneur,
+    l'est-elle pour la société ?
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Repères}
+Cournot, A. (1838), \emph{Recherches sur les principes mathématiques de la théorie des
+richesses}. von Stackelberg, H. (1934), \emph{Marktform und Gleichgewicht}, Springer.
+Dixit, A. (1980), « The Role of Investment in Entry-Deterrence », \emph{Economic
+Journal} 90(1).
+
+\end{document}

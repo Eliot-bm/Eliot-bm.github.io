@@ -1,0 +1,111 @@
+\documentclass[11pt,a4paper]{article}
+\input{preambule}
+\hypersetup{pdftitle={Problème 2. La banque centrale qui ne sait pas se retenir : correction}}
+\begin{document}
+
+\entete{Correction}{Problème 2. La banque centrale qui ne sait pas se retenir}{Macroéconomie : biais inflationniste et banquier conservateur}
+
+Avec $b=1$, $k=2$, $\lambda=3$ : $L=\tfrac12\pi^2+\tfrac32(\pi-\pi^e+\varepsilon-2)^2$.
+
+\section*{Question 1. Sans choc}
+\textbf{(a)} La banque minimise $\tfrac12\pi^2+\tfrac32(\pi-\pi^e-2)^2$ en $\pi$, avec
+$\pi^e$ donné. Condition du premier ordre : $\pi+3(\pi-\pi^e-2)=0$, donc
+$$\pi(\pi^e)=\frac{3\pi^e+6}{4}.$$
+La condition du second ordre ($1+3>0$) est vérifiée.
+
+\textbf{(b)} Discrétion : $\pi=\pi^e$ donne $\pi=\dfrac{3\pi+6}{4}$, \ie{} $\pi^D=6$.
+L'écart de production est $x=0$, car l'inflation attendue est celle qui arrive. La perte
+vaut
+$$L^D=\tfrac12\times6^2+\tfrac32\times(0-2)^2=18+6=24.$$
+
+\textbf{(c)} Avec la règle $\pi=0$ crédible, $\pi^e=0$ et $x=0$ :
+$L^R=0+\tfrac32\times4=6$. La règle fait gagner $24-6=18$ à la société. La production
+est la même ($x=0$) dans les deux cas. La discrétion ne produit que de l'inflation :
+c'est le \emph{biais inflationniste}, $\pi^D=\lambda bk=6$.
+
+\textbf{(d)} Si $\pi^e=0$, la banque choisit $\pi(0)=6/4=1{,}5$. Alors
+$x=1{,}5$ et
+$$L=\tfrac12\times1{,}5^2+\tfrac32\times(1{,}5-2)^2=1{,}125+0{,}375=1{,}5.$$
+Dévier fait passer la perte de $6$ à $1{,}5$ : un gain de $4{,}5$. Le public le
+sait : il ne croit pas l'annonce et fixe $\pi^e=6$. Le profil « annonce $\pi=0$,
+anticipation $0$, inflation $0$ » n'est même pas un équilibre de Nash : la déviation
+est profitable sur le chemin joué, pas seulement hors du chemin. Le seul équilibre
+parfait est la discrétion, $(\pi^e,\pi)=(6,6)$. La règle $\pi=0$ est meilleure pour
+tous, mais elle n'est pas atteignable sans engagement.
+
+\section*{Question 2. Avec choc}
+\textbf{(a)} Condition du premier ordre : $\pi+3(\pi-\pi^e+\varepsilon-2)=0$, donc
+$$\pi(\pi^e,\varepsilon)=\frac{3\pi^e+6-3\varepsilon}{4}=\frac34\,\pi^e+\frac32-\frac34\,\varepsilon.$$
+
+\textbf{(b)} Le public ne connaît pas $\varepsilon$ et calcule
+$\E[\pi]=\tfrac34\pi^e+\tfrac32$ (car $\E[\varepsilon]=0$). Anticipations rationnelles :
+$\pi^e=\E[\pi]$ donne $\tfrac14\pi^e=\tfrac32$, \ie{} $\pi^e=6$. Alors
+$\pi(\varepsilon)=6-\tfrac34\varepsilon$ et $x(\varepsilon)=\pi-\pi^e+\varepsilon=\tfrac14\varepsilon$.
+\begin{center}
+\begin{tabular}{rrrl}
+\toprule
+$\varepsilon$ & $\pi$ & $x$ & $L$ \\
+\midrule
+$+4$ & $3$ & $1$ & $\tfrac12\cdot9+\tfrac32\cdot1=6$ \\
+$-4$ & $9$ & $-1$ & $\tfrac12\cdot81+\tfrac32\cdot9=54$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+La banque répond au choc : quand le choc est négatif, elle fait plus d'inflation pour
+soutenir la production. Seule la fraction $\tfrac14$ du choc passe dans $x$.
+
+\textbf{(c)} Perte espérée sous discrétion : $\tfrac12(6+54)=30$. Avec la règle
+$\pi=0$ qui ne réagit pas, $x=\varepsilon$ :
+$\varepsilon=+4$ donne $\tfrac32(4-2)^2=6$ et $\varepsilon=-4$ donne
+$\tfrac32(-4-2)^2=54$, soit $30$ en moyenne. Les deux régimes coûtent la même chose :
+la règle économise le biais ($18$) mais perd la stabilisation. L'égalité est propre à
+ces paramètres.
+
+\section*{Question 3. Un banquier conservateur}
+\textbf{(a)} La banque minimise $\tfrac12\pi^2+\tfrac\mu2(\pi-\pi^e+\varepsilon-2)^2$ :
+$$\pi=\frac{\mu\pi^e+2\mu-\mu\varepsilon}{1+\mu}.$$
+En espérance, $\pi^e=\dfrac{\mu\pi^e+2\mu}{1+\mu}$, donc $\pi^e=2\mu$ (avec $b=1$,
+$\pi^e=\mu bk$). Puis
+$$\pi(\varepsilon)=2\mu-\frac{\mu}{1+\mu}\,\varepsilon,\qquad
+x(\varepsilon)=\frac{\varepsilon}{1+\mu}.$$
+Pour $\mu=3$ on retrouve la question 2 ($\pi=6-\tfrac34\varepsilon$, $x=\tfrac14\varepsilon$).
+Un $\mu$ plus petit réduit le biais ($\pi^e$ baisse) et réduit aussi la réaction au
+choc (la fraction de choc absorbée par $\pi$, $\mu/(1+\mu)$, baisse).
+
+\textbf{(b)} La société évalue avec $\lambda=3$. On a $\E[\pi]=2\mu$,
+$\operatorname{Var}(\pi)=\dfrac{\mu^2}{(1+\mu)^2}\,16$, $\E[x]=0$ et
+$\operatorname{Var}(x)=\dfrac{16}{(1+\mu)^2}$. Donc
+$\E[\pi^2]=4\mu^2+\dfrac{16\mu^2}{(1+\mu)^2}$ et
+$\E[(x-2)^2]=4+\dfrac{16}{(1+\mu)^2}$, d'où
+$$L(\mu)=\tfrac12\Big(4\mu^2+\tfrac{16\mu^2}{(1+\mu)^2}\Big)
++\tfrac32\Big(4+\tfrac{16}{(1+\mu)^2}\Big)
+=6+2\mu^2+\frac{8\mu^2+24}{(1+\mu)^2}.$$
+Valeurs : $L(3)=6+18+\tfrac{96}{16}=30$ ; $L(0)=6+0+24=30$ ;
+$L(1)=6+2+\tfrac{32}{4}=16$.
+
+\textbf{(c)} On dérive :
+$L'(\mu)=4\mu+\dfrac{16\mu(1+\mu)-2(8\mu^2+24)}{(1+\mu)^3}=4\mu+\dfrac{16\mu-48}{(1+\mu)^3}$.
+Son signe est celui de $h(\mu)=4\mu(1+\mu)^3+16\mu-48$, qui est strictement croissant
+sur $[0,3]$ et vaut $h(1)=32+16-48=0$. Donc $L'<0$ avant $1$, $L'>0$ après :
+$\mu^*=1$ est le minimum global, avec $L(1)=16$.
+
+\textbf{(d)} Avec $\mu=3$ (la banque reflète la société), on paie le biais :
+$\pi^e=6$. Avec $\mu=0$, on supprime le biais mais la banque ne stabilise plus rien :
+$x=\varepsilon$. Le banquier $\mu^*=1$ est moins sensible à la production que la
+société : il garde assez de souplesse pour répondre aux chocs ($x=\varepsilon/2$) et
+réduit le biais ($\pi^e=2$ au lieu de $6$). La perte tombe de $30$ à $16$ (près de
+$-47~\%$).
+
+\begin{resultat}
+\textbf{Ce que ça dit.} L'engagement a une valeur, mais l'engagement rigide coûte la
+stabilisation. Déléguer à un agent dont les préférences diffèrent de celles de la
+société est un moyen d'obtenir un engagement partiel : on change les gains du joueur
+qui joue en dernier, comme dans l'exercice de la cession de créance.
+
+\textbf{Ce que ça ne dit pas.} Le résultat suppose que la société peut choisir $\mu$ et
+que le public le connaît. Il ignore les équilibres de réputation d'un jeu répété
+(Barro et Gordon, 1983). Les chiffres viennent de paramètres choisis : $\mu^*=1$ résout
+$\mu k^2(1+\mu)^3=\sigma^2(\lambda-\mu)$, et change avec $\sigma^2$, $k$ et $\lambda$.
+\end{resultat}
+
+\end{document}

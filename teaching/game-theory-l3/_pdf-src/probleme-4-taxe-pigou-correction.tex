@@ -1,0 +1,121 @@
+\documentclass[11pt,a4paper]{article}
+\input{preambule}
+\hypersetup{pdftitle={Problème 4. Le pollueur qui investit pour faire baisser sa taxe : correction}}
+\begin{document}
+
+\entete{Correction}{Problème 4. Le pollueur qui investit pour faire baisser sa taxe}{Économie de l'environnement : taxe pigouvienne et technologie propre}
+
+Valeurs : $\bar e=10$, $\delta=1$, $\kappa=\tfrac{25}{2}$.
+
+\section*{Question 1. La firme à l'étape 3}
+La firme minimise $\dfrac{x^2}{2\theta}+t(\bar e-x)$. Condition du premier ordre :
+$\dfrac x\theta-t=0$, donc $x(t,\theta)=t\theta$ (intérieur tant que $t\theta\le\bar e$).
+La condition du second ordre ($1/\theta>0$) est vérifiée. Le coût vaut
+$$\frac{t^2\theta}{2}+t\bar e-t^2\theta=t\bar e-\tfrac12\theta t^2.$$
+
+\section*{Question 2. Le régulateur à l'étape 2}
+\textbf{(a)} Le régulateur choisit $t$, donc $x=t\theta$. Il minimise
+$\dfrac{x^2}{2\theta}+\dfrac\delta2(\bar e-x)^2$. Condition du premier ordre :
+$\dfrac x\theta=\delta(\bar e-x)$, donc
+$$x=\frac{\delta\bar e\,\theta}{1+\delta\theta},\qquad
+t(\theta)=\frac x\theta=\frac{\delta\bar e}{1+\delta\theta}=\frac{10}{1+\theta}.$$
+Comme $e=\bar e-x=\dfrac{\bar e}{1+\delta\theta}$, on a $t=\delta e$ : la taxe égale le
+dommage marginal $D'(e)=\delta e$. C'est la règle de Pigou. La taxe baisse quand
+$\theta$ monte : une technologie plus propre réduit à la fois $e$ et le dommage marginal.
+
+\textbf{(b)} En remplaçant : $\dfrac{x^2}{2\theta}=\dfrac{\delta^2\bar e^2\theta}{2(1+\delta\theta)^2}$
+et $\dfrac\delta2e^2=\dfrac{\delta\bar e^2}{2(1+\delta\theta)^2}$. La somme est
+$\dfrac{\delta\bar e^2(\delta\theta+1)}{2(1+\delta\theta)^2}=\dfrac{\delta\bar e^2}{2(1+\delta\theta)}=\dfrac{50}{1+\theta}$.
+
+\section*{Question 3. L'optimum social}
+Le coût social est
+$$C(\theta)=\frac{50}{1+\theta}+\frac{25}{4}\theta^2.$$
+Condition du premier ordre : $-\dfrac{50}{(1+\theta)^2}+\dfrac{25}{2}\theta=0\iff\theta(1+\theta)^2=4$.
+La racine est $\theta^S=1$ ($1\times4=4$) ; $\theta(1+\theta)^2$ est strictement croissant,
+donc elle est unique. $C''=\dfrac{100}{(1+\theta)^3}+\dfrac{25}{2}>0$ : c'est un
+minimum. Alors
+$$t=\frac{10}{2}=5,\quad x=5,\quad e=5,\quad
+C=\underbrace{12{,}5}_{\text{dépollution}}+\underbrace{12{,}5}_{\text{dommage}}
++\underbrace{6{,}25}_{\text{technologie}}=31{,}25.$$
+Sans technologie ($\theta\to0$), $C(0)=50$.
+
+\section*{Question 4. L'équilibre parfait en sous-jeux}
+\textbf{(a)} La firme anticipe $t(\theta)=10/(1+\theta)$. Son coût total est
+$$f(\theta)=t\bar e-\tfrac12\theta t^2+\tfrac{25}{4}\theta^2
+=\frac{100}{1+\theta}-\frac{50\,\theta}{(1+\theta)^2}+\frac{25}{4}\theta^2.$$
+En dérivant,
+$$f'(\theta)=-\frac{100}{(1+\theta)^2}-\frac{50(1-\theta)}{(1+\theta)^3}+\frac{25}{2}\theta
+=\frac{25}{2}\theta-\frac{50(3+\theta)}{(1+\theta)^3}.$$
+
+\textbf{(b)} $f'(1)=12{,}5-\dfrac{50\times4}{8}=12{,}5-25=-12{,}5<0$. À $\theta^S=1$, la
+firme gagne à investir davantage : le coût marginal de $\theta$ ($12{,}5$) est la moitié
+de son gain marginal privé ($25$). Comme $f'\to+\infty$, la racine de $f'$ est au-delà
+de $1$ : la firme \textbf{investit trop}, $\theta^D>\theta^S$. L'équation
+$\theta(1+\theta)^3=4(3+\theta)$ a pour racine $\theta^D\approx1{,}346$.
+
+\textbf{(c)} À l'équilibre : $t=\dfrac{10}{2{,}346}\approx4{,}26$, $x=t\theta\approx5{,}74$,
+$e\approx4{,}26$. Le coût social vaut $C(\theta^D)\approx32{,}64$, contre $31{,}25$ à
+l'optimum : une perte de $1{,}39$ ($+4{,}4~\%$). La firme y gagne : son coût passe de
+$f(1)=43{,}75$ à $f(\theta^D)\approx41{,}72$.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+ & $\theta$ & $t$ & $e$ & $C$ & Coût de la firme \\
+\midrule
+Optimum social & $1$ & $5$ & $5$ & $31{,}25$ & $43{,}75$ \\
+Équilibre parfait & $1{,}35$ & $4{,}26$ & $4{,}26$ & $32{,}64$ & $41{,}72$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Question 5. Pourquoi la firme investit trop}
+Le coût de la firme est $t(\theta)(\bar e-x)+\tfrac{x^2}{2\theta}+\tfrac12\kappa\theta^2$ avec
+$x=t\theta$. Par le théorème de l'enveloppe sur $x$, sa dérivée en $\theta$ est
+$$f'(\theta)=\underbrace{-\tfrac12t^2}_{\text{effet direct}}
++\underbrace{(\bar e-x)\,t'(\theta)}_{\text{effet sur la taxe}}+\kappa\theta.$$
+À $\theta=1$ : $-\tfrac12\times25=-12{,}5$ pour l'effet direct, et
+$5\times(-2{,}5)=-12{,}5$ pour l'effet sur la taxe, puisque $t'(\theta)=-10/(1+\theta)^2$
+vaut $-2{,}5$. Les deux termes sont négatifs : ils font baisser le coût de la firme.
+Seul le premier correspond à un bénéfice social, qui vaut $\tfrac12\delta^2\bar e^2/(1+\delta\theta)^2=12{,}5$.
+Le second est un transfert : investir convainc le régulateur de baisser la taxe, ce qui
+profite à la firme sans réduire le coût social.
+
+La firme joue le rôle du \textbf{meneur} : son investissement est observé et le
+régulateur, qui suit, ajuste $t$. L'effet est celui d'un engagement stratégique, qui
+ici profite à la firme et nuit à la société. C'est le contraire du problème 3, où
+l'État, qui joue en dernier, décourage l'investissement. Dans les deux cas, ce qui
+compte est la façon dont le dernier joueur répond à ce que le premier a fait.
+
+\section*{Question 6. Un équilibre de Nash qui n'est pas parfait}
+\textbf{(a)} Face à $t\equiv5$, la firme minimise
+$5\times10-\tfrac12\theta\times25+\tfrac{25}{4}\theta^2$, dont la dérivée
+$-12{,}5+12{,}5\theta$ s'annule en $\theta=1$ (fonction convexe). Face à $\theta=1$, la
+meilleure réponse du régulateur est $t(1)=5$. Aucun des deux ne dévie : c'est un
+équilibre de Nash, de résultat $C=31{,}25$ (l'optimum social).
+
+\textbf{(b)} L'action du régulateur n'est pas optimale aux nœuds où la firme a choisi
+$\theta\ne1$. Par exemple, si $\theta=1{,}35$, son optimum est $t\approx4{,}26$ et non
+$5$. Cet équilibre repose sur la promesse « le taux restera $5$ quoi que tu fasses ».
+Elle est écartée par la backward induction : c'est la même structure que la
+menace non crédible du jeu d'entrée.
+
+\textbf{(c)} Le profil représente un taux fixé dans la loi avant la décision
+d'investissement, que le régulateur ne peut pas réviser en fonction de $\theta$ (une
+loi qui fixe la trajectoire des taux pour plusieurs années, par exemple). Cet
+engagement vaut $1{,}39$ pour la société. Il est coûteux pour la firme, qui préfère
+la discrétion ($41{,}72<43{,}75$ de coût).
+
+\begin{resultat}
+\textbf{Ce que ça dit.} La taxe pigouvienne n'est optimale que si le régulateur est
+engagé. Sans engagement, il suit la technologie à la baisse, et la firme investit trop
+pour provoquer cette baisse. L'ampleur de la perte ($4{,}4~\%$ du coût social) dépend
+des paramètres.
+
+\textbf{Ce que ça ne dit pas.} Le modèle a un seul régulateur bienveillant, une seule
+firme et aucune information privée sur $\theta$. Il ne dit pas si les firmes réelles
+manipulent leur taxe de cette manière. Il montre seulement que l'incitation existe, et
+dans quel sens elle pousse.
+\end{resultat}
+
+\end{document}
