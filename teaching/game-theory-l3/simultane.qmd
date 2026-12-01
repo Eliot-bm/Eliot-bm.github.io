@@ -447,10 +447,12 @@ Trois enseignements.
    salarié travaille plus. Le contrôle, lui, ne bouge pas ($p^*=e/w$ ne contient
    pas $c$).
 2. **Un salaire plus élevé réduit le contrôle** ($p^*$ passe de $\tfrac13$ à
-   $\tfrac14$) **et augmente l'effort** ($q^*$ passe de $\tfrac56$ à $\tfrac78$). Le
-   salarié a plus à perdre s'il est pris, donc l'employeur peut contrôler moins
-   sans que l'effort baisse. C'est l'idée du **salaire d'efficience**
-   (Shapiro et Stiglitz, 1984).
+   $\tfrac14$) **et augmente l'effort** ($q^*$ passe de $\tfrac56$ à $\tfrac78$).
+   Les deux mouvements n'ont pas la même cause. $p^*$ baisse à cause du salarié :
+   il a plus à perdre s'il est pris, donc il reste indifférent avec moins de
+   contrôle. $q^*$ monte à cause de l'employeur : un tire-au-flanc non contrôlé,
+   payé pour rien, lui coûte plus cher, donc le salarié doit travailler plus souvent
+   pour que l'employeur reste indifférent entre contrôler et ne pas contrôler.
 3. **Mais l'employeur y perd** : $\tfrac73\to\tfrac34$. À l'équilibre mixte son
    gain vaut $U_1=10\,q^*-w$. Le salaire monte de $2$ ; la production espérée
    monte de $10\times(\tfrac78-\tfrac56)\approx0{,}42$. La discipline que le
@@ -562,15 +564,3 @@ brsF = br2x2(Af, Bf)
    « $p=1/3$ ».
 5. Interpréter : multiplicité, comparaison de Pareto, qui gagne et qui perd quand un
    paramètre change.
-
-## Repères
-
-- Cournot, A. (1838), *Recherches sur les principes mathématiques de la théorie des
-  richesses*.
-- von Neumann, J. (1928), « Zur Theorie der Gesellschaftsspiele », *Mathematische
-  Annalen* 100.
-- Nash, J. (1950), « Equilibrium Points in n-Person Games », *PNAS* 36(1).
-- Nash, J. (1951), « Non-Cooperative Games », *Annals of Mathematics* 54(2).
-- Schelling, T. (1960), *The Strategy of Conflict*, Harvard University Press.
-- Shapiro, C. et Stiglitz, J. (1984), « Equilibrium Unemployment as a Worker
-  Discipline Device », *American Economic Review* 74(3).

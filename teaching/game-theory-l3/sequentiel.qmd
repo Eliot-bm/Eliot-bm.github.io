@@ -1,7 +1,7 @@
 ---
 title: "Jeux séquentiels : quatre exercices corrigés"
 subtitle: "Forme extensive, backward induction, équilibre parfait en sous-jeux"
-description: "Quatre exercices inédits corrigés étape par étape : ultimatum, avantage du premier joueur, négociation à deux tours, défaut stratégique et cession du recouvrement. Chaque arbre se résout pas à pas."
+description: "Quatre exercices inédits corrigés étape par étape : ultimatum, avantage du premier joueur, négociation à deux tours, investissement et bail long. Chaque arbre se résout pas à pas."
 categories: [théorie des jeux, jeux séquentiels, L3]
 ---
 
@@ -337,60 +337,65 @@ viewof delta = Inputs.range([0.1, 0.95], {value: 0.6, step: 0.05, label: "δ (pa
 
 ::::
 
-## Exercice 4. Le défaut stratégique et la créance cédée
+## Exercice 4. Le loyer qu'on promet de ne pas augmenter
 
-Une PME (joueur 1) doit une somme à sa banque (joueur 2). À l'échéance, la PME peut
-**rembourser**, ou **faire défaut** alors qu'elle en a les moyens. En cas de défaut,
-la banque **saisit** les actifs de la PME (frais de justice, actifs bradés) ou
-**renégocie** la dette. Gains (PME ; banque) :
+Une commerçante (joueur 1) loue un local à un propriétaire (joueur 2). Elle peut
+**investir** dans l'aménagement du local (vitrine, cuisine, mise aux normes) ou **ne
+pas investir**. Les travaux coûtent cher et ne se déménagent pas. Une fois les travaux
+faits, le propriétaire peut **maintenir** le loyer ou l'**augmenter** : le local vaut
+plus, et la commerçante ne peut plus partir sans perdre ce qu'elle a payé. Gains
+(commerçante ; propriétaire) :
 
-- remboursement : $(2\,;\,6)$ ;
-- défaut puis saisie : $(0\,;\,2)$ ;
-- défaut puis renégociation : $(4\,;\,4)$.
+- pas d'investissement : $(1\,;\,2)$ ;
+- investissement, loyer maintenu : $(4\,;\,4)$ ;
+- investissement, loyer augmenté : $(0\,;\,5)$.
 
-**Avec cession.** Avant l'échéance, la banque peut **céder le recouvrement** de sa
-créance à une société spécialisée. La société facture une commission de $1$ dans tous
-les cas et applique le contrat à la lettre : en cas de défaut, elle saisit, sans
-renégocier. La PME voit la cession, inscrite au registre, avant de décider. Les gains
-de la banque baissent de $1$.
+**Avec un bail long.** Avant tout, le propriétaire peut signer un **bail long**, qui
+fixe le loyer pour plusieurs années. La commerçante voit le bail avant de décider, et
+le propriétaire ne peut plus augmenter le loyer. Le bail lui coûte $1$ dans tous les
+cas (frais, perte de souplesse).
 
-1. Sans cession : écrire la forme stratégique, trouver les équilibres de Nash, puis
+1. Sans bail : écrire la forme stratégique, trouver les équilibres de Nash, puis
    l'équilibre parfait en sous-jeux.
-2. Avec cession : dessiner l'arbre complet et résoudre par backward induction.
-3. La banque a-t-elle intérêt à céder ? Qui gagne, qui perd ?
-4. Pour quelles commissions $c$ la banque cède-t-elle ?
+2. Sans bail, le propriétaire promet : « je n'augmenterai pas le loyer ». Le profil
+   (Investir, Maintenir) est-il un équilibre de Nash ? Comparer avec la menace de
+   l'exercice 1.
+3. Avec bail : dessiner l'arbre complet et résoudre par backward induction.
+4. Le propriétaire a-t-il intérêt à signer le bail ? Qui gagne, qui perd ?
+5. Pour quels coûts $k$ du bail le propriétaire le signe-t-il ?
 
 :::: {.callout-tip collapse="true"}
 ## Correction détaillée
 
-**Question 1. Sans cession.**
+**Question 1. Sans bail.**
 
-*Forme stratégique.* Lignes : la PME, $S_1=\{\text{Rembourser},\text{Défaut}\}$ ;
-colonnes : la banque, $S_2=\{\text{Saisir},\text{Renégocier}\}$. La banque ne décide
-qu'à un seul nœud, après un défaut : la matrice est $2\times2$. Gains (PME ; banque) :
+*Forme stratégique.* Lignes : la commerçante,
+$S_1=\{\text{Investir},\text{Ne pas investir}\}$ ; colonnes : le propriétaire,
+$S_2=\{\text{Maintenir},\text{Augmenter}\}$. Le propriétaire ne décide qu'à un seul
+nœud, après l'investissement : la matrice est $2\times2$. Gains (commerçante ;
+propriétaire) :
 
-|  | Saisir | Renégocier |
+|  | Maintenir | Augmenter |
 |---|---|---|
-| Rembourser | (2 ; 6) | (2 ; 6) |
-| Défaut | (0 ; 2) | (4 ; 4) |
+| Investir | (4 ; 4) | (0 ; 5) |
+| Ne pas investir | (1 ; 2) | (1 ; 2) |
 
-*Équilibres de Nash.* PME face à Saisir : $2$ ou $0$, elle rembourse. Face à
-Renégocier : $2$ ou $4$, elle fait défaut. Banque face à Rembourser : $6$ ou $6$, elle
-est indifférente (les deux sont soulignés). Face à Défaut : $2$ ou $4$, elle renégocie.
-Cases soulignées par les deux : $(\text{Rembourser},\text{Saisir})$ et
-$(\text{Défaut},\text{Renégocier})$.
+*Équilibres de Nash.* Commerçante face à Maintenir : $4$ ou $1$, elle investit. Face à
+Augmenter : $0$ ou $1$, elle n'investit pas. Propriétaire face à Investir : $4$ ou $5$,
+il augmente. Face à Ne pas investir : $2$ ou $2$, il est indifférent (les deux sont
+soulignés). Une seule case est soulignée par les deux :
+$(\text{Ne pas investir},\text{Augmenter})$. **Un seul équilibre de Nash.**
 
-*Backward induction.* Après un défaut, la banque compare saisir ($2$) et renégocier
-($4$) : elle renégocie. La PME, qui l'anticipe, compare rembourser ($2$) et faire
-défaut ($4$) : elle fait défaut.
+*Backward induction.* Après l'investissement, le propriétaire compare maintenir ($4$)
+et augmenter ($5$) : il augmente. La commerçante, qui l'anticipe, compare investir
+($0$) et ne pas investir ($1$) : elle n'investit pas.
 
-**Équilibre parfait en sous-jeux**, nœud par nœud : la PME fait défaut ; la banque
-renégocie après un défaut. Gains $(4\,;\,4)$.
+**Équilibre parfait en sous-jeux**, nœud par nœud : la commerçante n'investit pas ; le
+propriétaire augmenterait le loyer si elle investissait. Gains $(1\,;\,2)$. L'unique
+équilibre de Nash est donc parfait.
 
-$(\text{Rembourser},\text{Saisir})$ est un équilibre de Nash **non crédible** : « je
-saisirai si tu fais défaut » n'est pas optimal, puisqu'une fois le défaut constaté
-saisir rapporte $2<4$. Il tient seulement parce que, si la PME rembourse, la banque
-n'a jamais à choisir.
+Le résultat est un gâchis : $(\text{Investir},\text{Maintenir})$ donne $(4\,;\,4)$,
+mieux pour **les deux** que $(1\,;\,2)$, et personne ne l'obtient.
 
 Chaque arbre se résout pas à pas avec le curseur d'étape.
 
@@ -398,54 +403,65 @@ Chaque arbre se résout pas à pas avec le curseur d'étape.
 
 ```{ojs}
 //| echo: false
-T4a = ({who: 1, name: "« PME »", kids: [
-  {a: "Rembourser", n: {pay: [2, 6]}},
-  {a: "Faire défaut", n: {who: 2, name: "« Banque, après défaut »", kids: [
-    {a: "Saisir", n: {pay: [0, 2]}}, {a: "Renégocier", n: {pay: [4, 4]}}]}}
+T4a = ({who: 1, name: "« Commerçante »", kids: [
+  {a: "Investir", n: {who: 2, name: "« Propriétaire, après les travaux »", kids: [
+    {a: "Maintenir", n: {pay: [4, 4]}}, {a: "Augmenter", n: {pay: [0, 5]}}]}},
+  {a: "Ne pas investir", n: {pay: [1, 2]}}
 ]})
 
-T4 = ({who: 2, name: "« Banque, au départ »", kids: [
-  {a: "Garder la créance", n: {who: 1, name: "« PME, sans cession »", kids: [
-    {a: "Rembourser", n: {pay: [2, 6]}},
-    {a: "Faire défaut", n: {who: 2, name: "« Banque, après défaut »", kids: [
-      {a: "Saisir", n: {pay: [0, 2]}}, {a: "Renégocier", n: {pay: [4, 4]}}]}}]}},
-  {a: "Céder (commission 1)", n: {who: 1, name: "« PME, avec cession »", kids: [
-    {a: "Rembourser", n: {pay: [2, 5]}},
-    {a: "Faire défaut", n: {pay: [0, 1]}}]}}
+T4 = ({who: 2, name: "« Propriétaire, au départ »", kids: [
+  {a: "Sans bail", n: {who: 1, name: "« Commerçante, sans bail »", kids: [
+    {a: "Investir", n: {who: 2, name: "« Propriétaire, après les travaux »", kids: [
+      {a: "Maintenir", n: {pay: [4, 4]}}, {a: "Augmenter", n: {pay: [0, 5]}}]}},
+    {a: "Ne pas investir", n: {pay: [1, 2]}}]}},
+  {a: "Bail long (coût 1)", n: {who: 1, name: "« Commerçante, avec bail »", kids: [
+    {a: "Investir", n: {pay: [4, 3]}},
+    {a: "Ne pas investir", n: {pay: [1, 1]}}]}}
 ]})
 
-html`<p style="font-family:Jost;font-weight:600;margin:.2rem 0">Sans cession</p>`
+html`<p style="font-family:Jost;font-weight:600;margin:.2rem 0">Sans bail</p>`
 ```
 
 ```{ojs}
 //| echo: false
-viewof st4a = Inputs.range([0, treeHeight(T4a)], {value: 0, step: 1, label: "étape (sans cession)"})
+viewof st4a = Inputs.range([0, treeHeight(T4a)], {value: 0, step: 1, label: "étape (sans bail)"})
 arbre(T4a, st4a)
 ```
 
 :::
 
-**Question 2. Avec cession.** On résout par le bas. Le joueur 1 reste la PME et le
-joueur 2 la banque, même quand la banque joue la première.
+**Question 2. La promesse.** Non. Sur ce profil, la commerçante investit : le nœud du
+propriétaire **est atteint**. À ce nœud, maintenir rapporte $4$ et augmenter $5$ : il
+dévie. La promesse n'est pas tenue sur le chemin joué, donc le profil n'est même pas un
+équilibre de Nash.
 
-- Si la banque a gardé la créance : c'est le sous-jeu de la question 1. La PME fait
-  défaut, la banque renégocie, gains $(4\,;\,4)$.
-- Si la banque a cédé : après un défaut, la société saisit sans choisir (gains
-  $(0\,;\,1)$, soit $2-1$ pour la banque). La PME compare **rembourser** ($2$) et
-  **faire défaut** ($0$). Elle **rembourse** : gains $(2\,;\,5)$, soit $6-1$ pour la
-  banque.
-- Au départ, la banque compare **garder** ($4$) et **céder** ($5$). Elle cède.
+C'est la différence avec la menace de l'exercice 1. Refuser l'offre inéquitable porte
+sur un nœud que le jeu n'atteint pas si le proposeur obéit : une telle menace peut
+soutenir un équilibre de Nash, et seule la perfection en sous-jeux l'écarte. Une
+promesse porte au contraire sur le nœud que le jeu atteint quand l'autre fait
+confiance : elle est mise à l'épreuve tout de suite.
 
-**Équilibre parfait en sous-jeux :** la banque cède ; la PME rembourse si la créance
-est cédée et fait défaut sinon ; si la banque a gardé la créance et que la PME fait
-défaut, la banque renégocie. Chemin d'équilibre : $(2\,;\,5)$.
+**Question 3. Avec bail.** On résout par le bas. Le joueur 1 reste la commerçante et le
+joueur 2 le propriétaire, même quand le propriétaire joue le premier.
+
+- Sans bail : c'est le sous-jeu de la question 1. La commerçante n'investit pas,
+  gains $(1\,;\,2)$.
+- Avec bail : le loyer ne peut plus monter. La commerçante compare **investir** ($4$)
+  et **ne pas investir** ($1$). Elle **investit** : gains $(4\,;\,3)$, soit $4-1$ pour le
+  propriétaire.
+- Au départ, le propriétaire compare **sans bail** ($2$) et **bail long** ($3$). Il signe.
+
+**Équilibre parfait en sous-jeux**, nœud par nœud : le propriétaire signe le bail
+long ; avec bail, la commerçante investit ; sans bail, elle n'investit pas, et le
+propriétaire augmenterait le loyer si elle investissait. Chemin d'équilibre :
+$(4\,;\,3)$.
 
 ::: {.td-app}
 
 ```{ojs}
 //| echo: false
-html`<p style="font-family:Jost;font-weight:600;margin:1rem 0 .2rem">Avec cession</p>`
-viewof st4 = Inputs.range([0, treeHeight(T4)], {value: 0, step: 1, label: "étape (avec cession)"})
+html`<p style="font-family:Jost;font-weight:600;margin:1rem 0 .2rem">Avec bail</p>`
+viewof st4 = Inputs.range([0, treeHeight(T4)], {value: 0, step: 1, label: "étape (avec bail)"})
 ```
 
 ```{ojs}
@@ -455,26 +471,25 @@ arbre(T4, st4)
 
 :::
 
-**Question 3.** Céder rapporte $5$ contre $4$ : oui. **La banque gagne en se retirant
-une option.** La cession supprime la renégociation, et la menace de saisir devient
-**crédible** : la PME sait qu'un défaut mène à la saisie, donc elle rembourse. C'est
-la logique de l'engagement (Schelling, 1960). La PME perd : $2$ contre $4$.
+**Question 4.** Signer rapporte $3$ contre $2$ : oui. **Les deux gagnent** : la
+commerçante passe de $1$ à $4$, le propriétaire de $2$ à $3$. Le bail retire au
+propriétaire une option, augmenter le loyer, et c'est ce retrait qui rend sa promesse
+crédible. Ici, s'engager ne sert pas à menacer l'autre, mais à le rassurer.
 
-**Pourquoi une déclaration ne suffit pas.** Dire « je saisirai » ne coûte rien et ne
-change pas les gains : après un défaut, renégocier reste préférable ($4>2$), et la PME
-le sait. C'est le cas de $(\text{Rembourser},\text{Saisir})$ : un équilibre de Nash,
-mais pas parfait. La cession n'est utile que parce qu'elle est **irréversible et
-observée** : la PME la voit avant de décider. Sans cela elle ne pourrait pas changer
-son choix.
+Le bail n'est utile que parce qu'il est **signé avant** les travaux et **vu** par la
+commerçante. Une promesse orale ne change pas les gains du propriétaire une fois les
+travaux faits (question 2).
 
-**Question 4.** Notons $c$ la commission. Céder rapporte $6-c$ à la banque si la PME
-rembourse, et la PME rembourse tant que $2>0$, quel que soit $c$. La banque cède donc
-si $6-c>4$, soit $c<2$. À $c=2$ elle est indifférente. Au-delà, elle garde la créance
-et la PME fait défaut.
+**Question 5.** Notons $k$ le coût du bail. Avec bail, la commerçante investit quel que
+soit $k$ ($4>1$). Le propriétaire obtient alors $4-k$, contre $2$ sans bail. Il signe si
+$4-k>2$, soit $k<2$. À $k=2$ il est indifférent. Au-delà, il ne signe pas, et l'on
+retombe sur $(1\,;\,2)$.
 
-**Ce que ça ne dit pas.** Le résultat dépend du prix de la crédibilité : à $c=1$, la
-cession coûte $1$ et fait gagner $2$ ($6$ au lieu de $4$ si la PME rembourse). Il suppose aussi que la
-société ne peut pas renégocier, ce qui est le point à garantir dans le contrat.
+**Ce que ça ne dit pas.** Le coût du bail est payé ici par le propriétaire seul. Pour
+$2\le k<5$, le bail reste profitable aux deux pris ensemble ($8-k$ contre $3$), mais le
+propriétaire ne le signe pas seul : il faudrait que la commerçante prenne une part des
+frais. Le modèle suppose aussi que le bail est respecté, et il ignore tout ce qui fait
+un vrai contrat de location.
 ::::
 
 ## Ce qu'il faut savoir refaire seul
@@ -484,7 +499,9 @@ société ne peut pas renégocier, ce qui est le point à garantir dans le contr
 2. Appliquer la backward induction en écrivant, à chaque nœud, **les deux gains
    comparés** et le choix retenu.
 3. Lister les équilibres de Nash, puis dire pour chacun **où** il cesse d'être
-   rationnel (le nœud et l'action fautive) s'il n'est pas parfait.
+   rationnel (le nœud et l'action fautive) s'il n'est pas parfait. Distinguer une
+   menace non crédible, qui porte sur un nœud que le jeu n'atteint pas (exercice 1),
+   d'une promesse non crédible, qui porte sur le chemin joué (exercice 4).
 4. Interpréter : qui gagne à jouer le premier, qui gagne à jouer le dernier, ce que
    coûte l'information, ce que l'engagement achète.
 
@@ -512,21 +529,3 @@ papier d'abord. Chaque problème a un énoncé et une correction, en PDF.
    Pigou, investissement du meneur.
    [Énoncé (PDF, 2 p.)](pdf/probleme-4-taxe-pigou.pdf) ·
    [Correction (PDF, 3 p.)](pdf/probleme-4-taxe-pigou-correction.pdf)
-
-## Repères
-
-- Zermelo, E. (1913), « Über eine Anwendung der Mengenlehre auf die Theorie des
-  Schachspiels », *Proceedings of the Fifth International Congress of
-  Mathematicians*.
-- von Stackelberg, H. (1934), *Marktform und Gleichgewicht*, Springer.
-- Kuhn, H. (1953), « Extensive Games and the Problem of Information », dans
-  *Contributions to the Theory of Games II*, Princeton University Press.
-- Selten, R. (1965), « Spieltheoretische Behandlung eines Oligopolmodells mit
-  Nachfrageträgheit », *Zeitschrift für die gesamte Staatswissenschaft* 121.
-- Schelling, T. (1960), *The Strategy of Conflict*, Harvard University Press.
-- Dixit, A. (1980), « The Role of Investment in Entry-Deterrence », *Economic
-  Journal* 90(1).
-- Güth, W., Schmittberger, R. et Schwarze, B. (1982), « An Experimental Analysis of
-  Ultimatum Bargaining », *Journal of Economic Behavior and Organization* 3(4).
-- Rubinstein, A. (1982), « Perfect Equilibrium in a Bargaining Model »,
-  *Econometrica* 50(1).

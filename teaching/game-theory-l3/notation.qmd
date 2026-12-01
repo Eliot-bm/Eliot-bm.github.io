@@ -197,9 +197,3 @@ probabilité $p$ du joueur 1 est fixée pour que le joueur 2 soit indifférent**
 le joueur 1. À l'équilibre, chaque joueur dose de manière à rendre l'autre
 indifférent. C'est contre-intuitif la première fois, et les exercices de la page
 [jeux simultanés](simultane.qmd) le montrent sur un cas où l'on peut le *voir*.
-
-## Repères
-
-- von Neumann, J. (1928), « Zur Theorie der Gesellschaftsspiele », *Mathematische
-  Annalen* 100.
-- Nash, J. (1951), « Non-Cooperative Games », *Annals of Mathematics* 54(2).
