@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\input{preambule}
+\hypersetup{pdftitle={Problème 4. Le pollueur qui investit pour faire baisser sa taxe : énoncé}}
+\begin{document}
+
+\entete{Énoncé}{Problème 4. Le pollueur qui investit pour faire baisser sa taxe}{Économie de l'environnement : taxe pigouvienne et technologie propre}
+
+\section*{D'où vient ce modèle}
+Pigou (1920) a donné la règle : pour corriger une externalité, taxer chaque unité
+émise au niveau du dommage marginal. Cette règle suppose que la taxe est fixée une
+fois la technologie donnée. Or une entreprise choisit sa technologie \emph{avant} la
+taxe, et elle sait que le régulateur ajustera le taux à ce qu'elle aura fait. Elle joue
+alors comme un meneur de Stackelberg, et l'investissement devient un engagement
+observé qui change la réponse du suiveur. Ce problème en mesure l'effet. Le signe n'est
+pas celui du problème 3 : ici, la firme investit trop.
+
+\section*{Le modèle}
+Une firme (joueur 1) émet $\bar e=10$ unités de polluant si elle ne dépollue pas. Un
+régulateur (joueur 2) fixe une taxe. L'ordre des coups est le suivant.
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.6em,itemsep=.1em]
+\item La firme choisit une technologie $\theta>0$, au coût $\tfrac12\kappa\theta^2$
+  avec $\kappa=\tfrac{25}{2}$.
+\item Le régulateur observe $\theta$ et fixe une taxe $t\ge0$ par unité émise.
+\item La firme choisit sa dépollution $x\in[0,\bar e]$. Elle émet $e=\bar e-x$, paie
+  $t\,e$ et supporte un coût de dépollution $\dfrac{x^2}{2\theta}$ : plus $\theta$ est
+  grand, moins dépolluer coûte.
+\end{enumerate}
+Le dommage est $D(e)=\tfrac12\delta e^2$ avec $\delta=1$. Le \emph{coût social} est la
+somme du coût de dépollution, du dommage et du coût de la technologie. La taxe est un
+simple transfert, donc elle n'y figure pas. À l'étape 2, le régulateur minimise la
+somme du coût de dépollution et du dommage, $\theta$ étant donné.
+
+\section*{Questions}
+\begin{enumerate}
+\item \textbf{La firme à l'étape 3.} Pour $\theta$ et $t$ donnés, trouver $x(t,\theta)$.
+  Montrer que le coût de la firme (taxe et dépollution) vaut $t\bar e-\tfrac12\theta t^2$.
+
+\item \textbf{Le régulateur à l'étape 2.} Il choisit $t$ en anticipant $x=t\theta$.
+  \begin{enumerate}
+  \item Trouver $t(\theta)$. Montrer que c'est la règle de Pigou : $t=\delta e$.
+  \item Montrer que le coût minimal de dépollution et de dommage est
+    $\dfrac{\delta\bar e^2}{2(1+\delta\theta)}$.
+  \end{enumerate}
+
+\item \textbf{L'optimum social.} Écrire le coût social $C(\theta)$, trouver $\theta^S$ et
+  donner $t$, $x$, $e$ et $C$ correspondants. Vérifier que la racine est unique.
+
+\item \textbf{L'équilibre parfait en sous-jeux.} À l'étape 1, la firme anticipe $t(\theta)$.
+  \begin{enumerate}
+  \item Écrire le coût total $f(\theta)$ de la firme et montrer que
+    $f'(\theta)=\tfrac{25}{2}\theta-\dfrac{50(3+\theta)}{(1+\theta)^3}$.
+  \item Calculer $f'(\theta^S)$. En déduire si la firme investit trop ou pas assez par
+    rapport à l'optimum. On admet que $f'(\theta)=0$ a une seule racine positive,
+    $\theta^D\approx1{,}35$.
+  \item Calculer $t$, $e$ et le coût social à l'équilibre. Quelle est la perte par
+    rapport à l'optimum ?
+  \end{enumerate}
+
+\item \textbf{Pourquoi la firme investit trop.} Montrer que la dérivée du coût de la
+  firme par rapport à $\theta$ contient deux termes : l'économie directe due à une
+  dépollution moins chère et un terme qui passe par la taxe $t(\theta)$. Quel est le
+  signe de chaque terme ? Qui, du régulateur ou de la firme, joue le rôle du meneur ?
+
+\item \textbf{Un équilibre de Nash qui n'est pas parfait.} On considère le profil où la
+  firme choisit $\theta=1$ et où le régulateur applique la taxe $t=5$ \emph{quel que
+  soit} $\theta$.
+  \begin{enumerate}
+  \item Montrer que c'est un équilibre de Nash.
+  \item Dire à quel nœud l'action du régulateur n'est pas optimale, et pourquoi le
+    profil n'est pas parfait en sous-jeux.
+  \item Que représente ce profil dans la pratique ? Quel instrument juridique le rend
+    crédible ?
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

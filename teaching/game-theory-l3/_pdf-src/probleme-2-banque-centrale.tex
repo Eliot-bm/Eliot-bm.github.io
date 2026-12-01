@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\input{preambule}
+\hypersetup{pdftitle={Problème 2. La banque centrale qui ne sait pas se retenir : énoncé}}
+\begin{document}
+
+\entete{Énoncé}{Problème 2. La banque centrale qui ne sait pas se retenir}{Macroéconomie : biais inflationniste et banquier conservateur}
+
+\section*{D'où vient ce modèle}
+Kydland et Prescott (1977) ont montré qu'un plan optimal annoncé peut cesser de
+l'être une fois que les agents ont agi : c'est l'\emph{inconsistance temporelle}.
+Barro et Gordon (1983) en font un jeu entre le public et la banque centrale : le
+public fixe ses salaires en anticipant l'inflation, puis la banque choisit
+l'inflation. Rogoff (1985) propose une réponse : confier la banque à quelqu'un qui
+déteste l'inflation plus que la société. C'est le schéma du cours : une promesse non
+crédible, un équilibre parfait en sous-jeux qui la défait, et un engagement qui
+change les gains.
+
+\section*{Le modèle}
+Deux joueurs : le public et la banque centrale. L'ordre des coups est le suivant.
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.6em,itemsep=.1em]
+\item Le public forme l'inflation anticipée $\pi^e$ (les salaires nominaux en
+  dépendent). Les anticipations sont rationnelles : $\pi^e=\E[\pi]$. C'est la
+  meilleure réponse d'un public qui veut se tromper le moins possible sur
+  l'inflation.
+\item La banque centrale observe un choc $\varepsilon$, d'espérance nulle.
+\item La banque choisit l'inflation $\pi$.
+\end{enumerate}
+L'écart de production par rapport à son niveau naturel est
+$$x=b\,(\pi-\pi^e)+\varepsilon,\qquad b=1.$$
+Seule l'inflation \emph{surprise} augmente la production. La perte de la banque, qui est
+aussi celle de la société, est
+$$L=\frac12\pi^2+\frac{\lambda}{2}\,(x-k)^2,\qquad \lambda=3,\quad k=2.$$
+Le paramètre $k>0$ dit que la société voudrait une production supérieure à son niveau
+naturel (impôts, pouvoir de marché). La banque minimise $L$ en prenant $\pi^e$ comme
+donné.
+
+\section*{Questions}
+\begin{enumerate}
+\item \textbf{Sans choc} ($\varepsilon=0$).
+  \begin{enumerate}
+  \item Écrire la meilleure réponse $\pi(\pi^e)$ de la banque.
+  \item Déterminer l'équilibre de discrétion : $\pi=\pi^e$. Donner $\pi$, $x$ et $L$.
+  \item La banque s'engage sur la règle $\pi=0$, et le public la croit. Donner $L$.
+    Comparer à la question précédente.
+  \item Sans engagement, la banque annonce « $\pi=0$ » et le public la croit
+    ($\pi^e=0$). Que fait la banque ? Quel est son gain à dévier ? Que devient l'annonce ?
+  \end{enumerate}
+
+\item \textbf{Avec choc.} Le choc vaut $+4$ ou $-4$ avec probabilité $\tfrac12$ chacun
+  (variance $\sigma^2=16$). La banque l'observe avant de choisir $\pi$ ; le public ne
+  l'observe pas.
+  \begin{enumerate}
+  \item Écrire la meilleure réponse $\pi(\pi^e,\varepsilon)$.
+  \item Déterminer l'inflation anticipée à l'équilibre, puis $\pi(\varepsilon)$ et
+    $x(\varepsilon)$ pour chaque valeur du choc.
+  \item Calculer la perte espérée de la société sous discrétion. La comparer à la perte
+    espérée de la règle $\pi=0$, qui ne réagit pas au choc.
+  \end{enumerate}
+
+\item \textbf{Un banquier conservateur.} La société nomme un banquier dont la perte a
+  le même poids $\tfrac12\pi^2$ sur l'inflation, mais un poids $\mu\in[0,3]$ à la place
+  de $\lambda$ sur l'écart de production. La société continue de juger les résultats
+  avec $\lambda=3$.
+  \begin{enumerate}
+  \item Reprendre la question 2 avec $\mu$ : donner $\pi^e$, $\pi(\varepsilon)$ et
+    $x(\varepsilon)$ en fonction de $\mu$.
+  \item Montrer que la perte espérée de la société est
+    $$L(\mu)=6+2\mu^2+\frac{8\mu^2+24}{(1+\mu)^2}.$$
+    Calculer $L(3)$, $L(0)$ et $L(1)$.
+  \item Montrer que $L'(\mu)=4\mu+\dfrac{16\mu-48}{(1+\mu)^3}$ s'annule en $\mu=1$ et que
+    c'est le minimum de $L$ sur $[0,3]$.
+  \item Pourquoi la société ne choisit-elle ni $\mu=3$ ni $\mu=0$ ?
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

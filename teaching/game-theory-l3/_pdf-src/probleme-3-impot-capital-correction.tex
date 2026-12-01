@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\input{preambule}
+\hypersetup{pdftitle={Problème 3. L'impôt sur le capital que l'on promet de ne pas lever : correction}}
+\begin{document}
+
+\entete{Correction}{Problème 3. L'impôt sur le capital que l'on promet de ne pas lever}{Économie publique : inconsistance temporelle de la fiscalité du capital}
+
+Notations : $F(K)=7K-\tfrac12K^2=\tfrac12\big[49-(7-K)^2\big]$ et $F'(K)=7-K$.
+
+\section*{Question 1. Le ménage}
+\textbf{(a)} Le ménage maximise $(1-\tau^e)F(K)-2K$. Condition du premier ordre :
+$(1-\tau^e)(7-K)=2$, donc
+$$K(\tau^e)=7-\frac{2}{1-\tau^e}.$$
+La condition du second ordre est vérifiée : la dérivée seconde vaut $-(1-\tau^e)<0$.
+$K>0$ si, et seulement si, $\tau^e<1-\tfrac27=\tfrac57$. Plus le taux anticipé est
+élevé, moins le ménage installe de capital.
+
+\textbf{(b)} $K(0)=5$ ; $K(\tfrac37)=7-\tfrac{2}{4/7}=\tfrac72$ ; $K(\tfrac35)=7-5=2$.
+
+\section*{Question 2. L'État qui s'engage}
+\textbf{(a)} Comme $7-K(\tau)=\dfrac{2}{1-\tau}$, on a
+$F(K(\tau))=\tfrac12\Big[49-\dfrac{4}{(1-\tau)^2}\Big]$ et
+$$W(\tau)=F(K(\tau))\,(1+\tau)-2K(\tau).$$
+
+\textbf{(b)} On a $K'(\tau)=-\dfrac{2}{(1-\tau)^2}$ et $F'(K)=\dfrac{2}{1-\tau}$. Alors
+\begin{align*}
+W'(\tau)&=F+(1+\tau)F'(K)K'-2K'\\
+&=F-\frac{4(1+\tau)}{(1-\tau)^3}+\frac{4}{(1-\tau)^2}
+=F-\frac{4\big[(1+\tau)-(1-\tau)\big]}{(1-\tau)^3}
+=F-\frac{8\tau}{(1-\tau)^3}.
+\end{align*}
+Avec $m=1-\tau$, $\tau=1-m$ et $F=\tfrac12(49-4/m^2)$ :
+$$W'=0\iff\tfrac12\Big(49-\frac4{m^2}\Big)=\frac{8(1-m)}{m^3}
+\iff 49m^3-4m=16(1-m)\iff 49m^3+12m-16=0.$$
+
+\textbf{(c)} Pour $m=\tfrac47$ : $49\cdot\tfrac{64}{343}+12\cdot\tfrac47-16=\tfrac{64}{7}+\tfrac{48}{7}-16=0$.
+Le membre de gauche est strictement croissant en $m$, donc la racine est unique. De
+plus $W'>0$ pour $\tau<\tfrac37$ et $W'<0$ au-delà ($F$ décroît en $\tau$ et
+$8\tau/(1-\tau)^3$ croît) : c'est un maximum.
+$$\tau^R=\frac37,\qquad K^R=\frac72,\qquad F=\frac{147}{8}=18{,}375,\qquad
+W^R=18{,}375\times\frac{10}{7}-7=\frac{77}{4}=19{,}25.$$
+Le ménage gagne $(1-\tfrac37)\times18{,}375-7=3{,}5$ et la recette vaut
+$\tfrac37\times18{,}375=7{,}875$.
+
+\section*{Question 3. L'État sans engagement}
+\textbf{(a)} À $K>0$ donné, $W(\tau)=F(K)(1+\tau)-2K$ est affine en $\tau$, de pente
+$F(K)>0$. L'État choisit donc le plafond : $\tau=\bar\tau=\tfrac35$, quel que soit
+$K$. Une fois le capital installé, il est immobile et l'impôt n'a plus de coût
+d'incitation.
+
+\textbf{(b)} Le ménage le sait : $\tau^e=\tfrac35$, donc $K=2$. Alors $F=14-2=12$,
+$W=12\times\tfrac85-4=15{,}2$, gain du ménage $\tfrac25\times12-4=0{,}8$ et recette
+$\tfrac35\times12=7{,}2$.
+
+\textbf{(c)} Comparaison.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+ & $\tau$ & $K$ & Ménage & Recette & $W$ \\
+\midrule
+Pas d'impôt & $0$ & $5$ & $12{,}5$ & $0$ & $12{,}5$ \\
+Engagement (Ramsey) & $\tfrac37$ & $3{,}5$ & $3{,}5$ & $7{,}875$ & $19{,}25$ \\
+Sans engagement & $\tfrac35$ & $2$ & $0{,}8$ & $7{,}2$ & $15{,}2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+L'absence d'engagement fait perdre $19{,}25-15{,}2=4{,}05$ à l'État (21~\%) et
+\emph{réduit même la recette} ($7{,}2<7{,}875$) : un taux plus haut sur une base qui a
+rétréci. Elle laisse pourtant l'État mieux loti que sans impôt ($15{,}2>12{,}5$).
+
+\section*{Question 4. Une annonce ne suffit pas}
+À l'étape 3, avec $K=\tfrac72$ installé, l'État compare $\tau=\tfrac37$ et
+$\tau=\bar\tau=\tfrac35$ :
+$$W(\tfrac37)=19{,}25,\qquad W(\tfrac35)=18{,}375\times\tfrac85-7=22{,}4.$$
+Il gagne $3{,}15$ en relevant le taux. Le profil « annoncer $\tfrac37$, installer
+$\tfrac72$, taxer à $\tfrac37$ » n'est donc \emph{pas un équilibre de Nash} : la
+déviation de l'État est profitable à l'étape 3, qui est sur le chemin joué. Dans le jeu
+d'entrée du cours, la menace de combattre n'est jamais exécutée sur le chemin
+d'équilibre : le profil est un équilibre de Nash, et seule la perfection le détruit.
+Ici, la promesse est exécutée sur le chemin, donc un seul raisonnement de meilleure
+réponse suffit.
+
+Le résultat de l'équilibre parfait est unique : $\tau=\tfrac35$ à l'étape 3 pour tout
+$K>0$, $K=2$ à l'étape 2, et l'annonce n'a aucun effet. (À $K=0$, l'État est
+indifférent entre tous les taux, mais ce nœud n'est pas atteint.)
+
+\section*{Question 5. Une règle de droit}
+Si la loi fixe le plafond $\bar\tau$ avant l'étape 2, l'État choisit à l'étape 3
+$\tau=\bar\tau$ (question 3(a)), et le ménage le prévoit. Le résultat est donc
+$W(\bar\tau)$, la même fonction qu'à la question 2. Le plafond optimal est
+$\bar\tau=\tfrac37$, qui donne $K=\tfrac72$ et $W=19{,}25$ : l'État obtient le résultat
+de l'engagement. Le plafond doit être strictement contraignant : l'État aimerait
+dépasser $\tfrac37$ (question 4).
+
+Une annonce ne change pas ce que l'État peut faire à l'étape 3. Une loi supprime une
+option : l'État ne peut plus relever le taux. C'est la même leçon que le bail long
+de l'exercice 4 de la page : s'engager, c'est se retirer une option, ou la
+rendre coûteuse.
+
+\section*{Question 6. Quand le problème disparaît}
+Avec $\gamma=1$, $W=(1-\tau)F-\rho K+\tau F=F(K)-\rho K$ : le taux ne figure plus dans
+l'objectif de l'État à $K$ donné. L'État est indifférent entre tous les taux de
+$[0,\bar\tau]$ à l'étape 3 : l'impôt n'est qu'un transfert. Avec engagement, l'État choisit le taux qui maximise
+$F(K(\tau))-\rho K(\tau)$. Cette expression est maximale pour $F'(K)=\rho$, \ie{}
+$K=5$, obtenu pour $\tau^e=0$. Le taux optimal est $\tau=0$, avec $W=12{,}5$.
+
+Cette solution est cohérente dans le temps : à l'étape 3, l'État est indifférent et
+peut fixer $\tau=0$ sans y perdre. Ce n'est pas le seul équilibre parfait : comme
+l'État est indifférent, tout autre taux est aussi une meilleure réponse, et un
+équilibre où le ménage anticipe un taux positif existe encore. Mais l'optimum peut
+désormais être obtenu sans engagement. Le moteur de l'inconsistance est donc
+$\gamma>1$ : l'État valorise la recette plus que le revenu privé, et il est tenté de
+taxer le capital installé.
+
+\begin{resultat}
+\textbf{Ce que ça dit.} L'optimum avec engagement ($19{,}25$) n'est pas atteignable par
+annonce. L'État, qui joue en dernier, relève le taux, et le ménage investit moins. Ce
+qui répare le problème, c'est un instrument qui supprime l'option de relever.
+
+\textbf{Ce que ça ne dit pas.} Le modèle a une seule période de décision de l'État et un
+ménage unique. Il ignore la concurrence fiscale entre pays, la répétition (une
+réputation de ne pas taxer) et d'autres usages de l'impôt. Les chiffres viennent de
+paramètres choisis pour que les racines soient simples.
+\end{resultat}
+
+\end{document}

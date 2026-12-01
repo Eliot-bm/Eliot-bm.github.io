@@ -27,7 +27,8 @@ export function toNode(s) {
   return d;
 }
 
-const num = (x) => String(x).replace("-", "−");
+// Nombres a la francaise : signe moins typographique, virgule decimale (2,5 et non 2.5).
+const num = (x) => String(x).replace("-", "−").replace(".", ",");
 // Decimales a la francaise : 0,40 et non 0.40.
 export const fr = (x, d = 2) => {
   let s = x.toFixed(d);
@@ -185,11 +186,19 @@ export function eqMarks(Plot, eq) {
 // Mosaique : le carre unite decoupe en quatre rectangles dont l'aire est la
 // probabilite de chaque case. Largeur = q (colonne), hauteur = p (ligne).
 // ---------------------------------------------------------------------------
+function mosaicLabel(A, B, p, q, rowNames, colNames) {
+  const cases = [0, 1].flatMap(i => [0, 1].map(j => {
+    const prob = (i === 0 ? p : 1 - p) * (j === 0 ? q : 1 - q);
+    return `(${rowNames[i]} ; ${colNames[j]}), gains (${num(A[i][j])} ; ${num(B[i][j])}), probabilité ${fr(prob, 3)}`;
+  }));
+  return esc(`Mosaïque des probabilités du profil mixte, p = ${fr(p)} et q = ${fr(q)}. ${cases.join(" ; ")}.`);
+}
+
 export function mosaicSVG(A, B, p, q, rowNames, colNames) {
   const S = 300, X0 = 78, Y0 = 44, W = X0 + S + 20, H = Y0 + S + 16;
   const xs = [X0, X0 + S * q, X0 + S], ys = [Y0, Y0 + S * p, Y0 + S];
   const fills = [[C.blue, C.gold], [C.green, C.crimson]];
-  let out = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W + 60}px;font-family:Jost,sans-serif" role="img" aria-label="Mosaïque des probabilités du profil mixte">`;
+  let out = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W + 60}px;font-family:Jost,sans-serif" role="img" aria-label="${mosaicLabel(A, B, p, q, rowNames, colNames)}">`;
   for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
     const x = xs[j], w = xs[j + 1] - xs[j], y = ys[i], h = ys[i + 1] - ys[i];
     const prob = (i === 0 ? p : 1 - p) * (j === 0 ? q : 1 - q);
@@ -217,7 +226,7 @@ export function simplexSVG(names, probs) {
   const W = 360, H = 270;
   const V = [[W / 2, 28], [48, H - 36], [W - 48, H - 36]];
   const P = [0, 1, 2].reduce((acc, k) => [acc[0] + probs[k] * V[k][0], acc[1] + probs[k] * V[k][1]], [0, 0]);
-  let out = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W + 60}px;font-family:Jost,sans-serif" role="img" aria-label="Triangle des stratégies mixtes">`;
+  let out = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W + 60}px;font-family:Jost,sans-serif" role="img" aria-label="${esc(`Triangle des stratégies mixtes. Probabilités : ${names.map((n, k) => `${n} ${fr(probs[k])}`).join(" ; ")}.`)}">`;
   out += `<polygon points="${V.map(v => v.join(",")).join(" ")}" fill="${C.cream}" stroke="${C.ink}" stroke-width="1.5"/>`;
   // Lignes de niveau a 1/4, 1/2, 3/4 pour lire les coordonnees.
   for (const t of [0.25, 0.5, 0.75]) for (let k = 0; k < 3; k++) {
@@ -271,6 +280,33 @@ function hasInfo(n) {
   return !n.pay && (n.info !== undefined || n.kids.some(k => hasInfo(k.n)));
 }
 
+// Texte d'attribut : aucun guillemet ni chevron brut dans un aria-label.
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+// Description de l'arbre pour un lecteur d'ecran (role="img" masque le dessin) :
+// qui decide a chaque noeud et entre quoi, puis le gain de chaque feuille.
+function treeLabel(tree) {
+  const decisions = [], issues = [];
+  let ordre = "";
+  const go = (n, path) => {
+    if (n.pay) {
+      ordre = n.pay.map((_, i) => `joueur ${i + 1}`).join(" ; ");
+      issues.push(`${path.join(", puis ")} : (${n.pay.map(num).join(" ; ")})`);
+      return;
+    }
+    const acts = n.kids.map(k => k.a).join(", ");
+    decisions.push(path.length
+      ? `après ${path.join(", puis ")}, le joueur ${n.who} choisit entre ${acts}`
+      : `le joueur ${n.who} joue en premier, entre ${acts}`);
+    n.kids.forEach(k => go(k.n, [...path, k.a]));
+  };
+  go(tree, []);
+  const info = hasInfo(tree)
+    ? " Les nœuds reliés par un trait épais forment un ensemble d'information : le joueur ne sait pas lequel il occupe."
+    : "";
+  return esc(`Arbre du jeu. Décisions : ${decisions.join(" ; ")}.${info} Gains (${ordre}), par chemin : ${issues.join(" ; ")}.`);
+}
+
 // Dessine l'arbre. step = nombre d'etapes de backward induction deja faites
 // (0 = arbre nu). Les noeuds de hauteur <= step sont resolus : l'arete choisie
 // est epaisse, les autres sont en pointilles.
@@ -294,8 +330,8 @@ export function treeSVG(tree, step = 0) {
   place(t, 0);
   const W = X0 + dx * maxD + 120, H = Y0 * 2 + dy * (leaf - 1);
 
-  let out = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W + 80}px;font-family:Jost,sans-serif" role="img" aria-label="Arbre du jeu">`;
-  // Ensembles d'information : trait pointille entre noeuds du meme ensemble.
+  let out = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W + 80}px;font-family:Jost,sans-serif" role="img" aria-label="${treeLabel(tree)}">`;
+  // Ensembles d'information : trait plein epais et translucide entre noeuds du meme ensemble.
   const groups = {};
   nodes.filter(n => n.info !== undefined).forEach(n => (groups[n.info] ||= []).push(n));
   Object.values(groups).forEach(g => {

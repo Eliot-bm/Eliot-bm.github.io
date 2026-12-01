@@ -2,7 +2,6 @@
 title: "Jeux simultanés : quatre exercices corrigés"
 subtitle: "Dominance, équilibre de Nash en stratégies pures, équilibre en stratégies mixtes"
 description: "Quatre exercices inédits, corrigés étape par étape : élimination des stratégies dominées, meilleures réponses soulignées, indifférence et correspondances de meilleure réponse dans le carré (p, q)."
-date: 2026-10-27
 categories: [théorie des jeux, jeux simultanés, L3]
 ---
 
@@ -45,7 +44,7 @@ contrôle rien ; il faut être imprévisible.
 |---|---|---|
 | ce qui survit à la rationalité | élimination itérée (exercice 1) | $u_i(s_i',s_{-i})>u_i(s_i,s_{-i})$ pour **tout** $s_{-i}$ |
 | les profils stables | meilleures réponses soulignées (exercice 2) | les deux joueurs soulignés dans la même case |
-| un équilibre sans case stable | indifférence (exercices 3 et 4) | l'adversaire n'a aucune déviation rentable |
+| un équilibre sans case stable | indifférence (exercice 4) | l'adversaire n'a aucune déviation rentable |
 
 ```{ojs}
 //| echo: false
@@ -68,7 +67,47 @@ choisissent chacune une stratégie de gamme. Gains (entreprise 1 ; entreprise 2)
    dominées (EISSD) ?
 3. Le résultat dépend-il de l'ordre dans lequel on élimine ?
 
-Faites avancer le curseur pour voir le jeu rétrécir.
+:::: {.callout-tip collapse="true"}
+## Correction détaillée
+
+**Étape 1. Notation.** Les ensembles de stratégies pures sont
+$S_1=\{H,M,B\}$ et $S_2=\{G,C,D\}$. Il y a $3\times3=9$ profils, un par case.
+
+**Étape 2. Chercher une stratégie dominée, tour par tour.** Une stratégie $s_i$ est
+*strictement dominée* par $s_i'$ si $s_i'$ rapporte **strictement** plus que $s_i$
+contre **chacune** des stratégies de l'adversaire. Une seule colonne où $s_i'$ fait
+égal ou moins suffit à casser la dominance. On compare donc les stratégies deux à
+deux, **dans l'ordre des gains du joueur concerné**.
+
+*Tour 1.* Joueur 1 (gains lus dans la 1re coordonnée) : contre $G$, $C$, $D$ il obtient
+
+- $H$ : $4,\ 4,\ 0$ ; $M$ : $3,\ 5,\ 2$ ; $B$ : $5,\ 0,\ 5$.
+
+Aucune ligne ne bat une autre partout : $H$ bat $M$ contre $G$ ($4>3$) mais pas
+contre $C$ ; $B$ bat $M$ contre $G$ et $D$ mais pas contre $C$ ($0<5$). **Aucune
+stratégie du joueur 1 n'est dominée à ce stade.**
+
+Joueur 2 (2e coordonnée) : contre $H$, $M$, $B$ il obtient
+
+- $G$ : $0,\ 1,\ 3$ ; $C$ : $3,\ 3,\ 5$ ; $D$ : $5,\ 1,\ 2$.
+
+$C$ bat $G$ partout : $3>0$, $3>1$, $5>3$. **$G$ est strictement dominée par $C$.**
+On pourrait croire que $D$ domine aussi $G$ : $5>0$ contre $H$. Mais contre $M$ les
+deux font $1$ (égalité, donc pas de dominance *stricte*), et contre $B$ $D$ fait
+moins ($2<3$). Seule $G$ est éliminée au tour 1. On la retire.
+
+*Tour 2.* Il reste les colonnes $C,D$. Joueur 1 : $H$ : $4,\ 0$ ; $M$ : $5,\ 2$ ;
+$B$ : $0,\ 5$. Maintenant $M$ bat $H$ ($5>4$ et $2>0$) : **$H$ est dominée par $M$.**
+(Elle ne l'était pas au tour 1, parce que $G$ était encore là : contre $G$, $H$
+rapportait $4>3$.) $B$ n'est pas dominée : elle rapporte $5$ contre $D$. On retire $H$.
+
+*Tour 3.* Il reste les lignes $M,B$. Joueur 2 : contre $M$ et $B$,
+$C$ : $3,\ 5$ ; $D$ : $1,\ 2$. **$C$ domine $D$** ($3>1$ et $5>2$). On retire $D$.
+
+*Tour 4.* Reste la colonne $C$. Joueur 1 : $M$ rapporte $5$, $B$ rapporte $0$.
+**$M$ domine $B$.** On retire $B$.
+
+Faites avancer le curseur pour voir le jeu rétrécir, tour après tour.
 
 ::: {.td-app}
 
@@ -109,46 +148,6 @@ dead1 = ({
 
 :::
 
-::: {.callout-tip collapse="true"}
-## Correction détaillée
-
-**Étape 1. Notation.** Les ensembles de stratégies pures sont
-$S_1=\{H,M,B\}$ et $S_2=\{G,C,D\}$. Il y a $3\times3=9$ profils, un par case.
-
-**Étape 2. Chercher une stratégie dominée, tour par tour.** Une stratégie $s_i$ est
-*strictement dominée* par $s_i'$ si $s_i'$ rapporte **strictement** plus que $s_i$
-contre **chacune** des stratégies de l'adversaire. Une seule colonne où $s_i'$ fait
-égal ou moins suffit à casser la dominance. On compare donc les stratégies deux à
-deux, **dans l'ordre des gains du joueur concerné**.
-
-*Tour 1.* Joueur 1 (gains lus dans la 1re coordonnée) : contre $G$, $C$, $D$ il obtient
-
-- $H$ : $4,\ 4,\ 0$ ; $M$ : $3,\ 5,\ 2$ ; $B$ : $5,\ 0,\ 5$.
-
-Aucune ligne ne bat une autre partout : $H$ bat $M$ contre $G$ ($4>3$) mais pas
-contre $C$ ; $B$ bat $M$ contre $G$ et $D$ mais pas contre $C$ ($0<5$). **Aucune
-stratégie du joueur 1 n'est dominée à ce stade.**
-
-Joueur 2 (2e coordonnée) : contre $H$, $M$, $B$ il obtient
-
-- $G$ : $0,\ 1,\ 3$ ; $C$ : $3,\ 3,\ 5$ ; $D$ : $5,\ 1,\ 2$.
-
-$C$ bat $G$ partout : $3>0$, $3>1$, $5>3$. **$G$ est strictement dominée par $C$.**
-On pourrait croire que $D$ domine aussi $G$ : $5>0$ contre $H$. Mais contre $M$ les
-deux font $1$ (égalité, donc pas de dominance *stricte*), et contre $B$ $D$ fait
-moins ($2<3$). Seule $G$ est éliminée au tour 1. On la retire.
-
-*Tour 2.* Il reste les colonnes $C,D$. Joueur 1 : $H$ : $4,\ 0$ ; $M$ : $5,\ 2$ ;
-$B$ : $0,\ 5$. Maintenant $M$ bat $H$ ($5>4$ et $2>0$) : **$H$ est dominée par $M$.**
-(Elle ne l'était pas au tour 1, parce que $G$ était encore là : contre $G$, $H$
-rapportait $4>3$.) $B$ n'est pas dominée : elle rapporte $5$ contre $D$. On retire $H$.
-
-*Tour 3.* Il reste les lignes $M,B$. Joueur 2 : contre $M$ et $B$,
-$C$ : $3,\ 5$ ; $D$ : $1,\ 2$. **$C$ domine $D$** ($3>1$ et $5>2$). On retire $D$.
-
-*Tour 4.* Reste la colonne $C$. Joueur 1 : $M$ rapporte $5$, $B$ rapporte $0$.
-**$M$ domine $B$.** On retire $B$.
-
 **Étape 3. Conclusion.** Il survit un seul profil : $(M,C)$, de gains $(5\,;\,3)$.
 
 **Étape 4. L'ordre importe-t-il ?** Non, pour la dominance **stricte**. Une stratégie
@@ -162,7 +161,7 @@ peut changer le résultat.)
 pas $G$. Ici il faut quatre tours : le résultat repose sur la connaissance commune de la
 rationalité, poussée assez loin pour que chaque tour soit justifié. Si un joueur
 doute que l'autre raisonne ainsi, l'élimination s'arrête avant.
-:::
+::::
 
 ## Exercice 2. Plusieurs équilibres, aucune dominance
 
@@ -176,32 +175,9 @@ Même format (gains : joueur 1 ; joueur 2), jeu $3\times3$ :
 
 1. Y a-t-il des stratégies strictement dominées ?
 2. Déterminer tous les équilibres de Nash en stratégies pures.
-3. Comparer les équilibres au sens de Pareto. Lequel prédire ?
+3. Comparer les équilibres en stratégies pures au sens de Pareto. Lequel prédire ?
 
-::: {.td-app}
-
-```{ojs}
-//| echo: false
-A2 = [[6, 3, 0], [0, 5, 3], [1, 2, 4]]
-B2 = [[3, 1, 2], [2, 5, 3], [0, 5, 3]]
-viewof show2 = Inputs.toggle({label: "souligner les meilleures réponses", value: false})
-```
-
-```{ojs}
-//| echo: false
-{
-  const tab = toNode(matrixTable(A2, B2, ["H", "M", "B"], ["G", "C", "D"], {underline: show2, rowTitle: "Joueur 1", colTitle: "Joueur 2"}));
-  const ne = pureNE(A2, B2).map(([i, j]) => `(${["H", "M", "B"][i]} ; ${["G", "C", "D"][j]})`);
-  const cap = show2
-    ? `<p style="font-family:Jost;font-size:.9rem;max-width:34rem"><span style="border-bottom:2px solid ${C.blue}">Bleu</span> : meilleure réponse du joueur 1, colonne par colonne. <span style="border-bottom:2px solid ${C.crimson}">Rouge</span> : meilleure réponse du joueur 2, ligne par ligne. Case dorée : les deux. Équilibres : ${ne.join(" et ")}.</p>`
-    : `<p style="font-family:Jost;font-size:.9rem;max-width:34rem">Cherchez d'abord sur papier, puis cochez la case.</p>`;
-  return html`<div>${tab}${toNode(cap)}</div>`;
-}
-```
-
-:::
-
-::: {.callout-tip collapse="true"}
+:::: {.callout-tip collapse="true"}
 ## Correction détaillée
 
 **Étape 1. Dominance.** Gains du joueur 1 : $H$ : $6,3,0$ ; $M$ : $0,5,3$ ; $B$ : $1,2,4$.
@@ -223,6 +199,31 @@ est $4$ ($B$). On souligne donc le 1er gain dans les cases $(H,G)$, $(M,C)$, $(B
 $M$ : $2,5,3$, meilleur $5$ ($C$). Contre $B$ : $0,5,3$, meilleur $5$ ($C$). On
 souligne le 2e gain dans $(H,G)$, $(M,C)$, $(B,C)$.
 
+La matrice ci-dessous montre ces soulignés ; la case permet de les masquer.
+
+::: {.td-app}
+
+```{ojs}
+//| echo: false
+A2 = [[6, 3, 0], [0, 5, 3], [1, 2, 4]]
+B2 = [[3, 1, 2], [2, 5, 3], [0, 5, 3]]
+viewof show2 = Inputs.toggle({label: "souligner les meilleures réponses", value: true})
+```
+
+```{ojs}
+//| echo: false
+{
+  const tab = toNode(matrixTable(A2, B2, ["H", "M", "B"], ["G", "C", "D"], {underline: show2, rowTitle: "Joueur 1", colTitle: "Joueur 2"}));
+  const ne = pureNE(A2, B2).map(([i, j]) => `(${["H", "M", "B"][i]} ; ${["G", "C", "D"][j]})`);
+  const cap = show2
+    ? `<p style="font-family:Jost;font-size:.9rem;max-width:34rem"><span style="border-bottom:2px solid ${C.blue}">Bleu</span> : meilleure réponse du joueur 1, colonne par colonne. <span style="border-bottom:2px solid ${C.crimson}">Rouge</span> : meilleure réponse du joueur 2, ligne par ligne. Case dorée : les deux. Équilibres : ${ne.join(" et ")}.</p>`
+    : `<p style="font-family:Jost;font-size:.9rem;max-width:34rem">Matrice du jeu, sans les meilleures réponses soulignées.</p>`;
+  return html`<div>${tab}${toNode(cap)}</div>`;
+}
+```
+
+:::
+
 **Étape 3. Lire l'intersection.** Un équilibre de Nash est une case où **les deux**
 gains sont soulignés : $(H,G)$ et $(M,C)$. Ce sont les deux équilibres en
 stratégies pures, de gains $(6\,;\,3)$ et $(5\,;\,5)$.
@@ -241,7 +242,7 @@ joueur 1 préfère $(H,G)$, le joueur 2 préfère $(M,C)$. Pour sortir de là, i
 faut une information extérieure au jeu : une convention, un précédent, un
 **point focal** (Schelling, 1960). Mettre une phrase là-dessus à l'examen
 rapporte plus que de redire qu'il y a deux équilibres.
-:::
+::::
 
 ## Exercice 3. Chasse au cerf : pures et mixte
 
@@ -259,40 +260,7 @@ chasseur 2) :
    joue $C$. Déterminer l'équilibre en stratégies mixtes.
 3. Calculer les gains espérés à cet équilibre et les comparer à ceux des équilibres purs.
 
-::: {.td-app}
-
-```{ojs}
-//| echo: false
-A3 = [[4, 0], [3, 3]]
-B3 = [[4, 3], [0, 3]]
-brs3 = br2x2(A3, B3)
-
-Plot.plot({
-  width: 520, height: 520, style: plotStyle,
-  marginLeft: 58, marginBottom: 52, marginTop: 20, marginRight: 24,
-  x: {domain: [-0.04, 1.04], label: "p : probabilité que le chasseur 1 joue C →", ticks: [0, 0.25, 0.5, 0.75, 1], tickFormat: d => String(d).replace(".", ",")},
-  y: {domain: [-0.04, 1.04], label: "↑ q : probabilité que le chasseur 2 joue C", ticks: [0, 0.25, 0.5, 0.75, 1], tickFormat: d => String(d).replace(".", ",")},
-  marks: [
-    Plot.line(brs3.rowPath, {x: "x", y: "y", z: "g", stroke: C.blue, strokeWidth: 3.5}),
-    Plot.line(brs3.colPath, {x: "x", y: "y", z: "g", stroke: C.crimson, strokeWidth: 3.5}),
-    ...eqMarks(Plot, brs3.eq)
-  ]
-})
-```
-
-```{ojs}
-//| echo: false
-html`<p style="font-family:Jost;font-size:.9rem;max-width:34rem">
-  <span style="color:${C.blueText};font-weight:600">Bleu</span> : meilleure réponse du chasseur 1
-  (le <i>p</i> qu'il choisit, selon le <i>q</i> de l'autre).
-  <span style="color:${C.crimsonText};font-weight:600">Rouge</span> : meilleure réponse du chasseur 2.
-  <span style="color:${C.greenText};font-weight:600">Points verts</span> : les intersections,
-  c'est-à-dire les équilibres. Il y en a ${brs3.eq.length}.</p>`
-```
-
-:::
-
-::: {.callout-tip collapse="true"}
+:::: {.callout-tip collapse="true"}
 ## Correction détaillée
 
 **Étape 1. Notation.** $S_1=S_2=\{C,L\}$. La stratégie mixte du chasseur 1 est
@@ -341,16 +309,51 @@ qui a joué $C$ rentre sans rien. L'équilibre mixte ne fait donc pas mieux que
 $(L,L)$ en gain espéré ($3$ contre $3$), et il ajoute un risque d'échec de
 coordination que $(L,L)$ n'a pas.
 
+Les meilleures réponses des deux chasseurs, dans le carré $(p,q)$ :
+
+::: {.td-app}
+
+```{ojs}
+//| echo: false
+A3 = [[4, 0], [3, 3]]
+B3 = [[4, 3], [0, 3]]
+brs3 = br2x2(A3, B3)
+
+Plot.plot({
+  width: 520, height: 520, style: plotStyle,
+  marginLeft: 58, marginBottom: 52, marginTop: 20, marginRight: 24,
+  x: {domain: [-0.04, 1.04], label: "p : probabilité que le chasseur 1 joue C →", ticks: [0, 0.25, 0.5, 0.75, 1], tickFormat: d => String(d).replace(".", ",")},
+  y: {domain: [-0.04, 1.04], label: "↑ q : probabilité que le chasseur 2 joue C", ticks: [0, 0.25, 0.5, 0.75, 1], tickFormat: d => String(d).replace(".", ",")},
+  marks: [
+    Plot.line(brs3.rowPath, {x: "x", y: "y", z: "g", stroke: C.blue, strokeWidth: 3.5}),
+    Plot.line(brs3.colPath, {x: "x", y: "y", z: "g", stroke: C.crimson, strokeWidth: 3.5}),
+    ...eqMarks(Plot, brs3.eq)
+  ]
+})
+```
+
+```{ojs}
+//| echo: false
+html`<p style="font-family:Jost;font-size:.9rem;max-width:34rem">
+  <span style="color:${C.blueText};font-weight:600">Bleu</span> : meilleure réponse du chasseur 1
+  (le <i>p</i> qu'il choisit, selon le <i>q</i> de l'autre).
+  <span style="color:${C.crimsonText};font-weight:600">Rouge</span> : meilleure réponse du chasseur 2.
+  <span style="color:${C.greenText};font-weight:600">Points verts</span> : les intersections,
+  c'est-à-dire les équilibres. Il y en a ${brs3.eq.length}.</p>`
+```
+
+:::
+
 Sur la figure, les trois équilibres sont les trois points où les courbes se
 croisent : deux coins (les purs) et un point à l'intérieur (le mixte). En règle
-générale, un jeu
-$2\times2$ qui a **deux** équilibres purs en a un troisième, mixte.
+générale, un jeu $2\times2$ qui a **deux** équilibres purs en a un troisième, mixte,
+si aucun joueur n'a deux gains égaux face à une même stratégie adverse.
 
 **Remarque.** $L$ garantit $3$ quoi que fasse l'autre ; $C$ peut rapporter $0$. C'est
 ce qui fait de $(L,L)$ l'équilibre « prudent », et de $(C,C)$ l'équilibre
 « coopératif » : c'est la question que Rousseau pose, dans le *Discours sur
 l'origine de l'inégalité* (1755), à propos de la confiance entre chasseurs.
-:::
+::::
 
 ## Exercice 4. Un contrôle qu'on ne peut pas annoncer
 
@@ -373,48 +376,7 @@ salarié = salaire reçu − effort.
 4. Calculer les gains espérés.
 5. Le salaire passe à $w=8$. Que deviennent $p^*$, $q^*$ et les gains ? Commenter.
 
-Faites varier le salaire $w$ ci-dessous, après avoir fait la question 5 à la main.
-
-::: {.td-app}
-
-```{ojs}
-//| echo: false
-viewof w4 = Inputs.range([3, 9], {value: 6, step: 0.5, label: "salaire w"})
-```
-
-```{ojs}
-//| echo: false
-A4 = [[10 - w4 - 1, -1], [10 - w4, -w4]]
-B4 = [[w4 - 2, 0], [w4 - 2, w4]]
-brs4 = br2x2(A4, B4)
-g4 = gains2x2(A4, B4, brs4.ps, brs4.qs)
-
-{
-  const tab = toNode(matrixTable(A4, B4, ["K (contrôler)", "N (ne pas contrôler)"], ["T (travailler)", "F (tirer au flanc)"], {rowTitle: "Employeur", colTitle: "Salarié"}));
-  const plot = Plot.plot({
-    width: 520, height: 480, style: plotStyle,
-    marginLeft: 58, marginBottom: 52, marginTop: 20, marginRight: 24,
-    x: {domain: [-0.04, 1.04], label: "p : probabilité que l'employeur contrôle →", ticks: [0, 0.25, 0.5, 0.75, 1], tickFormat: d => String(d).replace(".", ",")},
-    y: {domain: [-0.04, 1.04], label: "↑ q : probabilité que le salarié travaille", ticks: [0, 0.25, 0.5, 0.75, 1], tickFormat: d => String(d).replace(".", ",")},
-    marks: [
-      Plot.line(brs4.rowPath, {x: "x", y: "y", z: "g", stroke: C.blue, strokeWidth: 3.5}),
-      Plot.line(brs4.colPath, {x: "x", y: "y", z: "g", stroke: C.crimson, strokeWidth: 3.5}),
-      ...eqMarks(Plot, brs4.eq)
-    ]
-  });
-  const txt = html`<p style="font-family:Jost;font-size:.9rem;max-width:34rem">
-    <span style="color:${C.blueText};font-weight:600">Bleu</span> : employeur.
-    <span style="color:${C.crimsonText};font-weight:600">Rouge</span> : salarié.
-    Équilibres purs trouvés : <b>${brs4.eq.filter(e => e.kind === "pur").length}</b>.
-    Équilibre mixte : <i>p</i>* = ${fr(brs4.ps)}, <i>q</i>* = ${fr(brs4.qs)}.
-    Gains espérés : employeur ${fr(g4.u1)}, salarié ${fr(g4.u2)}.</p>`;
-  return html`<div>${tab}${plot}${txt}</div>`;
-}
-```
-
-:::
-
-::: {.callout-tip collapse="true"}
+:::: {.callout-tip collapse="true"}
 ## Correction détaillée
 
 **Question 1. Matrice.** On calcule case par case, sans raccourci.
@@ -485,16 +447,60 @@ Trois enseignements.
    salarié travaille plus. Le contrôle, lui, ne bouge pas ($p^*=e/w$ ne contient
    pas $c$).
 2. **Un salaire plus élevé réduit le contrôle** ($p^*$ passe de $\tfrac13$ à
-   $\tfrac14$) **et augmente l'effort** ($q^*$ passe de $\tfrac56$ à $\tfrac78$). Le
-   salarié a plus à perdre s'il est pris, donc l'employeur peut contrôler moins
-   sans que l'effort baisse. C'est l'idée du **salaire d'efficience**
-   (Shapiro et Stiglitz, 1984).
+   $\tfrac14$) **et augmente l'effort** ($q^*$ passe de $\tfrac56$ à $\tfrac78$).
+   Les deux mouvements n'ont pas la même cause. $p^*$ baisse à cause du salarié :
+   il a plus à perdre s'il est pris, donc il reste indifférent avec moins de
+   contrôle. $q^*$ monte à cause de l'employeur : un tire-au-flanc non contrôlé,
+   payé pour rien, lui coûte plus cher, donc le salarié doit travailler plus souvent
+   pour que l'employeur reste indifférent entre contrôler et ne pas contrôler.
 3. **Mais l'employeur y perd** : $\tfrac73\to\tfrac34$. À l'équilibre mixte son
    gain vaut $U_1=10\,q^*-w$. Le salaire monte de $2$ ; la production espérée
    monte de $10\times(\tfrac78-\tfrac56)\approx0{,}42$. La discipline que le
    salaire achète ne couvre pas son coût. Ce résultat ne se lit sur aucune
    colonne de la matrice : il faut recalculer l'équilibre.
+
+Faites varier le salaire $w$ pour voir la matrice, les courbes et l'équilibre mixte se déplacer.
+
+::: {.td-app}
+
+```{ojs}
+//| echo: false
+viewof w4 = Inputs.range([3, 9], {value: 6, step: 0.5, label: "salaire w"})
+```
+
+```{ojs}
+//| echo: false
+A4 = [[10 - w4 - 1, -1], [10 - w4, -w4]]
+B4 = [[w4 - 2, 0], [w4 - 2, w4]]
+brs4 = br2x2(A4, B4)
+g4 = gains2x2(A4, B4, brs4.ps, brs4.qs)
+
+{
+  const tab = toNode(matrixTable(A4, B4, ["K (contrôler)", "N (ne pas contrôler)"], ["T (travailler)", "F (tirer au flanc)"], {rowTitle: "Employeur", colTitle: "Salarié"}));
+  const plot = Plot.plot({
+    width: 520, height: 480, style: plotStyle,
+    marginLeft: 58, marginBottom: 52, marginTop: 20, marginRight: 24,
+    x: {domain: [-0.04, 1.04], label: "p : probabilité que l'employeur contrôle →", ticks: [0, 0.25, 0.5, 0.75, 1], tickFormat: d => String(d).replace(".", ",")},
+    y: {domain: [-0.04, 1.04], label: "↑ q : probabilité que le salarié travaille", ticks: [0, 0.25, 0.5, 0.75, 1], tickFormat: d => String(d).replace(".", ",")},
+    marks: [
+      Plot.line(brs4.rowPath, {x: "x", y: "y", z: "g", stroke: C.blue, strokeWidth: 3.5}),
+      Plot.line(brs4.colPath, {x: "x", y: "y", z: "g", stroke: C.crimson, strokeWidth: 3.5}),
+      ...eqMarks(Plot, brs4.eq)
+    ]
+  });
+  const txt = html`<p style="font-family:Jost;font-size:.9rem;max-width:34rem">
+    <span style="color:${C.blueText};font-weight:600">Bleu</span> : employeur.
+    <span style="color:${C.crimsonText};font-weight:600">Rouge</span> : salarié.
+    Équilibres purs trouvés : <b>${brs4.eq.filter(e => e.kind === "pur").length}</b>.
+    Équilibre mixte : <i>p</i>* = ${fr(brs4.ps)}, <i>q</i>* = ${fr(brs4.qs)}.
+    Gains espérés : employeur ${fr(g4.u1)}, salarié ${fr(g4.u2)}.</p>`;
+  return html`<div>${tab}${plot}${txt}</div>`;
+}
+```
+
 :::
+
+::::
 
 ## Vérifier votre propre exercice
 
@@ -558,15 +564,3 @@ brsF = br2x2(Af, Bf)
    « $p=1/3$ ».
 5. Interpréter : multiplicité, comparaison de Pareto, qui gagne et qui perd quand un
    paramètre change.
-
-## Repères
-
-- Cournot, A. (1838), *Recherches sur les principes mathématiques de la théorie des
-  richesses*.
-- von Neumann, J. (1928), « Zur Theorie der Gesellschaftsspiele », *Mathematische
-  Annalen* 100.
-- Nash, J. (1950), « Equilibrium Points in n-Person Games », *PNAS* 36(1).
-- Nash, J. (1951), « Non-Cooperative Games », *Annals of Mathematics* 54(2).
-- Schelling, T. (1960), *The Strategy of Conflict*, Harvard University Press.
-- Shapiro, C. et Stiglitz, J. (1984), « Equilibrium Unemployment as a Worker
-  Discipline Device », *American Economic Review* 74(3).

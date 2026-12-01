@@ -1,0 +1,50 @@
+% preambule.tex : commun aux problemes et aux corrections (theorie des jeux, L3).
+% Compiler avec pdflatex depuis ce dossier (voir build.ps1).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2.15cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+
+% Couleurs de _brand.yml (texte seulement : ink, indigo, crimson-ink).
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{indigo}{HTML}{1E4C7C}
+\definecolor{crimsonink}{HTML}{A80D26}
+\color{ink}
+
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=crimsonink]{hyperref}
+\hypersetup{pdflang={fr}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.55em}
+\setlist{itemsep=.25em,topsep=.3em}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=1.6em}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=1.8em}
+
+\titleformat{\section}{\sffamily\large\bfseries\color{indigo}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.3em}{.4em}
+\titleformat{\subsection}{\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{1em}{.3em}
+
+\newcommand{\entete}[3]{%
+  {\sffamily\small\color{crimsonink}\textsc{Théorie des jeux, L3 · Paris Nanterre · #1}\par}
+  \vspace{.3em}
+  {\sffamily\bfseries\LARGE #2\par}
+  \vspace{.2em}
+  {\large\itshape #3\par}
+  \vspace{.5em}\hrule\vspace{.6em}}
+
+\newtcolorbox{resultat}{colback=white,colframe=indigo,boxrule=.6pt,arc=0pt,
+  left=.6em,right=.6em,top=.4em,bottom=.4em}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ie}{c'est-à-dire}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{plain}

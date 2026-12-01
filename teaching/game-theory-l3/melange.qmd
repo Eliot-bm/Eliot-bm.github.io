@@ -2,7 +2,6 @@
 title: "Stratégies mixtes : deux laboratoires"
 subtitle: "Voir l'indifférence, puis voir ce qu'un test ne sépare pas"
 description: "Deux manipulations : une matrice augmentée où l'on cherche soi-même le mélange qui rend l'adversaire indifférent, et une simulation où l'on compte combien de jeux-points « contredisent » l'équilibre par pur hasard."
-date: 2026-10-29
 categories: [théorie des jeux, stratégies mixtes, L3]
 ---
 
@@ -229,19 +228,3 @@ Elle dit seulement ce que ce test, sur ces effectifs, ne peut pas voir.
 Walker et Wooders trouvent par ailleurs que **les choix ne sont pas indépendants
 dans le temps** : même les meilleurs joueurs changent trop souvent de côté
 (p. 1521). Deux implications de la même théorie, deux verdicts différents.
-
-::: {.content-hidden when-format="html"}
-Masqué le 2026-11-02, à rétablir une fois écrit.
-
-[À toi : le problème ouvert qui prolonge cette page. Les joueurs de tennis
-mélangent-ils ? Quelles données demanderais-tu, et que conclurais-tu de chaque
-résultat possible ?]
-:::
-
-## Repères
-
-- Garrett, K. et Moore, E., « Teaching Mixed Strategy Nash Equilibrium to
-  Undergraduates », *International Review of Economics Education*, pp. 79-87
-  (numéro et année à confirmer).
-- Walker, M. et Wooders, J. (2001), « Minimax Play at Wimbledon », *American
-  Economic Review* 91(5).
