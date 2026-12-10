@@ -1,10 +1,8 @@
-# Destination : .github/workflows/publish.yml
-#
 # Prérequis, une seule fois : Settings → Pages → Build and deployment → Source = "GitHub Actions".
 # Aucune branche gh-pages n'est créée. Aucun `quarto publish` local n'est nécessaire.
 #
 # Ce workflow n'installe NI R NI Python. Il suppose `freeze: true` dans _quarto.yml et un
-# répertoire _freeze/ commité. Voir CLAUDE.md § 3.
+# répertoire _freeze/ commité.
 
 name: Publish site
 
@@ -13,8 +11,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # Rebuild hebdomadaire (lundi 06:00 UTC). Objectif : découvrir un build cassé ou un lien mort
-    # un lundi matin, pas la semaine où un comité de recrutement visite le site.
+    # Rebuild hebdomadaire (lundi 06:00 UTC), pour repérer un build cassé ou un lien mort.
     - cron: "0 6 * * 1"
 
 permissions:
@@ -39,17 +36,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      # Versions des actions : toutes sous Node 24 (Node 20 deprecie, avertissement
-      # du run du 2026-11-23). Verifiees sur les pages de release le 2026-11-24.
+      # Versions des actions : toutes sous Node 24 (Node 20 est déprécié).
       - name: Checkout
         uses: actions/checkout@v7
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
-        # Version épinglée : celle avec laquelle le site est rendu en local (`quarto --version`).
-        # Coût de ne pas épingler : une release Quarto peut modifier un rendu sans que tu pousses
-        # quoi que ce soit. Coût d'épingler : tu dois bumper à la main, en même temps que ton
-        # installation locale.
+        # Version épinglée : celle du rendu local (`quarto --version`).
+        # Sans épinglage, une release Quarto peut modifier un rendu sans aucun push.
+        # Avec épinglage, la mise à jour se fait à la main, en même temps que l'installation locale.
         with:
           version: "1.9.37"
 
@@ -78,9 +73,9 @@ jobs:
         uses: actions/deploy-pages@v5
 
       - name: Link check
-        # Non bloquant : les liens externes tombent pour des raisons qui ne te concernent pas
-        # (rate limiting, Cloudflare, sites universitaires en maintenance). Le but est de te
-        # donner un rapport, pas de te bloquer. Supprime ce bloc s'il devient du bruit.
+        # Non bloquant : les liens externes tombent pour des raisons étrangères au site
+        # (rate limiting, Cloudflare, sites universitaires en maintenance). Le but est
+        # de produire un rapport, pas de bloquer le déploiement.
         continue-on-error: true
         uses: lycheeverse/lychee-action@v2
         with:

@@ -57,10 +57,6 @@ applied microeconometrics.
 
 **Receptionist**, Penelope Company, 2020--2022
 
-<!-- Une ligne, sans commentaire ni langage de competences. Deux ans de
-     travail salarie ne posent probleme a personne ; c'est l'habillage
-     defensif qui attire l'oeil. -->
-
 ## Additional training
 
 **Summer School in Immigration Economics**, Paris School of Economics, 2026
@@ -70,15 +66,3 @@ applied microeconometrics.
 **Software.** R, Python, Quarto.
 
 **Languages.** French (native), English (fluent).
-
-<!-- ------------------------------------------------------------------------
-     A REMETTRE le jour ou il y a une ligne reelle a ecrire, pas avant :
-
-     ## Working papers
-     ## Work in progress
-     ## Presentations
-     ## References
-
-     Et une rubrique "Media and public engagement" le jour ou le blog et les
-     videos tournent : France Culture en sera la premiere ligne.
------------------------------------------------------------------------- -->

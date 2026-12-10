@@ -1,5 +1,5 @@
 # Export vers le site : table de qualification, libelles en anglais.
-# Le site est en anglais uniquement (CLAUDE.md, section 1).
+# Le site est en anglais uniquement.
 # Entree  : base_rp2021_cellules.csv (produit par extract_rp.R)
 # Sortie  : notes/posts/data/qualification.csv dans le depot du site
 # Source  : Insee, recensement de la population 2021, fichier detail, Licence Ouverte 2.0.

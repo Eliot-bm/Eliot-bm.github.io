@@ -6,7 +6,7 @@ project:
   output-dir: _site
 
   # Par defaut Quarto rend TOUS les .qmd ET les .md du repertoire, donc
-  # PROJET-REPLICATION.md devenait une page publique indexee dans la recherche.
+  # un document de travail en .md devenait une page publique indexee dans la recherche.
   # Le site n'est fait que de .qmd : on restreint a ca. Tout document de travail
   # en .md reste invisible, meme s'il finit commite par accident.
   render:
@@ -30,7 +30,7 @@ website:
   image-alt: "Eliot Bochet-Merand, PhD candidate in economics, Paris Nanterre University. Five flat colour bars on an ivory ground."
 
   navbar:
-    # Ordre = hierarchie de tes priorites. Working papers avant tout le reste.
+    # Ordre des onglets : Working papers avant le reste.
     # Les libelles changent, pas les dossiers : research/ et notes/ gardent leur
     # adresse, donc aucun lien entrant ne casse.
     left:
@@ -71,6 +71,6 @@ format:
 execute:
   # auto = re-execute le code SEULEMENT si le .qmd a change.
   # Indispensable : sans ca, GitHub ne pourrait pas construire le site
-  # (il n'a ni ton R, ni tes donnees CASD).
+  # (il n'a ni R, ni les donnees de recherche).
   freeze: true
   

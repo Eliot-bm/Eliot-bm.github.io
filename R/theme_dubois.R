@@ -7,8 +7,7 @@
 # version adoucie. Choix assume : l'interface du site est desaturee (voir
 # _brand.yml), les figures gardent l'audace d'origine.
 #
-# Le but : chaque figure de chaque papier, slide et note sort avec la meme
-# signature, sans que tu y repenses.
+# Le but : une meme signature pour chaque figure de papier, de slide et de note.
 #
 # Usage :
 #   source("R/theme_dubois.R")
@@ -19,11 +18,10 @@
 library(ggplot2)
 
 # --- La palette ---------------------------------------------------------------
-# Ordre volontaire : crimson d'abord (categorie focale), umber en dernier.
 # Ordre volontaire : crimson d'abord (categorie focale), puis par
 # discriminabilite decroissante. Les deux dernieres sont des extensions,
-# a n'utiliser que si tu as vraiment 6 ou 7 categories -- ce qui est
-# presque toujours le signe qu'il faut regrouper.
+# a n'utiliser qu'avec 6 ou 7 categories, ce qui signale presque toujours
+# qu'il faut regrouper.
 dubois_colors <- c(
   crimson = "#DC143C",
   blue    = "#4682B4",
@@ -38,15 +36,15 @@ dubois_ground <- "#D2B48C"   # tan : le fond reel des planches
 dubois_ink    <- "#1A1A1A"
 
 # --- Les echelles -------------------------------------------------------------
-# Fonctions d'echelle discretes. Au-dela de 5 categories, arrete-toi et
-# regroupe : cinq couleurs est une contrainte, pas une limite technique.
+# Fonctions d'echelle discretes. Au-dela de 5 categories, regrouper :
+# cinq couleurs est une contrainte, pas une limite technique.
 #
 # AVERTISSEMENT sur la grammaire ISOTYPE (glyphes repetes plutot que barres) :
 # la litterature critique montre qu'elle oblige le lecteur a compter les
-# symboles puis a multiplier par l'echelle, et que la mémoire de travail
+# symboles puis a multiplier par l'echelle, et que la memoire de travail
 # decroche au-dela de ~7 symboles. Conclusion : glyphes pour un post de blog
 # ou une slide grand public, barres et points pour une figure de papier.
-# Ne confonds pas "frappant" et "lisible au dixieme".
+# "Frappant" n'est pas "lisible au dixieme".
 scale_fill_dubois <- function(...) {
   scale_fill_manual(values = unname(dubois_colors), ...)
 }
@@ -113,8 +111,8 @@ theme_dubois <- function(base_size = 12, base_family = "Jost",
 # ==============================================================================
 # VERSION PAPIER  --  NBER / revue
 # ==============================================================================
-# Regle : la mise en page d'un papier suit le template de la revue, jamais ton
-# identite. Les figures aussi. theme_paper() est donc volontairement neutre.
+# Regle : la mise en page d'un papier suit le template de la revue, jamais
+# l'identite du site. Les figures aussi. theme_paper() est donc volontairement neutre.
 #
 # Usage :
 #   p <- ggplot(d, aes(x, y)) + geom_line()   # geometrie ecrite UNE fois
@@ -154,22 +152,22 @@ theme_paper <- function(base_size = 10, base_family = "sans") {
 
 # --- Echelles sures en niveaux de gris ----------------------------------------
 # Luminances volontairement espacees, pour que la figure reste lisible
-# imprimee en noir et blanc. Verifie : convertis en gris avant de soumettre.
+# imprimee en noir et blanc. A verifier : convertir en gris avant de soumettre.
 paper_greys <- c("#000000", "#606060", "#A8A8A8", "#D4D4D4")
 
 scale_colour_paper <- function(...) scale_colour_manual(values = paper_greys, ...)
 scale_color_paper  <- scale_colour_paper
 scale_fill_paper   <- function(...) scale_fill_manual(values = paper_greys, ...)
 
-# IMPORTANT : dans un papier, encode la categorie par le TRAIT ou la FORME,
+# IMPORTANT : dans un papier, encoder la categorie par le TRAIT ou la FORME,
 # pas par la couleur. La couleur est un renfort, jamais le porteur du signal.
 #
 #   geom_line(aes(linetype = group))     # plein / pointille / tirete
 #   geom_point(aes(shape = group))       # cercle / triangle / carre
 #
-# Raison : crimson, indigo et umber ont des luminances proches (0.25 a 0.32).
-# En noir et blanc, ils deviennent trois gris identiques.
+# Raison : en noir et blanc, des couleurs de luminance proche deviennent des
+# gris identiques.
 
 # --- Reglage global optionnel -------------------------------------------------
-# Decommente pour appliquer le theme a TOUTES les figures de la session.
+# A decommenter pour appliquer le theme a TOUTES les figures de la session.
 # theme_set(theme_dubois())
