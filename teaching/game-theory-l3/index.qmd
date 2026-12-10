@@ -16,14 +16,11 @@ qui réfléchit aussi. Leur résultat central ne couvrait que les jeux à somme 
 
 Nash (1950, 1951) a levé cette limite en définissant un équilibre pour n joueurs
 et des intérêts quelconques, et en démontrant son existence. C'est ce concept qui
-a fait de la théorie des jeux l'outil ordinaire de l'économie. Les trois décennies
-suivantes en ont raffiné les insuffisances : Selten pour les équilibres non
-crédibles, Harsanyi pour l'information incomplète, Schelling pour l'usage
-stratégique de l'engagement.
+a fait de la théorie des jeux l'outil ordinaire de l'économie.
 
 ## Exercices corrigés et visualisations
 
-Des exercices **inédits**, qui ne reprennent aucun énoncé des fiches de TD, corrigés
+Des exercices, qui ne reprennent aucun énoncé des fiches de TD, corrigés
 en détail. La correction est repliée : cherchez d'abord.
 
 - [S, s, σ, p : qui est qui ?](notation.qmd) — l'ensemble des
@@ -32,10 +29,3 @@ en détail. La correction est repliée : cherchez d'abord.
   Nash en stratégies pures, équilibre en stratégies mixtes (4 exercices).
 - [Jeux séquentiels](sequentiel.qmd) — forme extensive,
   backward induction, équilibre parfait en sous-jeux (4 exercices).
-
-## Comment se servir de ces pages
-
-Les pages d'exercices corrigés contiennent des corrections, sur des énoncés qui ne
-sont pas ceux du TD. Elles montrent la démarche à rédiger.
-
-Le calcul reste à faire sur papier. C'est lui qui est évalué.

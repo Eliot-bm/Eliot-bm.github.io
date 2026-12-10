@@ -33,10 +33,10 @@ On prend le joueur 1 (lignes) avec deux stratégies pures, $H$ et $B$.
 
 | Objet | Notation | Nature | Dans l'exemple |
 |---|---|---|---|
-| Ensemble des stratégies pures | $S_1$ | un **ensemble** (le menu) | $S_1=\{H,B\}$ |
-| Une stratégie pure | $s_1$ | un **élément** de $S_1$ (un plat du menu) | $s_1=H$ |
-| Une stratégie mixte | $\sigma_1$ | une **loterie** sur $S_1$ (un dosage) | $\sigma_1=(p,\,1-p)$ |
-| L'ensemble de toutes les loteries | $\Delta(S_1)$ | un **ensemble** de loteries (tous les dosages possibles) | le segment $[0,1]$ |
+| Ensemble des stratégies pures | $S_1$ | un **ensemble** | $S_1=\{H,B\}$ |
+| Une stratégie pure | $s_1$ | un **élément** de $S_1$ | $s_1=H$ |
+| Une stratégie mixte | $\sigma_1$ | une **loterie** sur $S_1$ | $\sigma_1=(p,\,1-p)$ |
+| L'ensemble de toutes les loteries | $\Delta(S_1)$ | un **ensemble** de loteries | le segment $[0,1]$ |
 | Une probabilité | $p$ | un **nombre** de $[0,1]$ | $p=\sigma_1(H)$ |
 | Son complément | $1-p$ | un **nombre** | $1-p=\sigma_1(B)$ |
 | Un profil de stratégies pures | $s=(s_1,s_2)$ | **une case** de la matrice | $(H,G)$ |
@@ -115,7 +115,6 @@ html`<p style="font-family:Jost;font-size:.9rem;max-width:34rem">
 
 ## Pourquoi le gain espéré est « linéaire en $p$ »
 
-C'est la phrase de cours qui sert à tout résoudre, et l'image la rend évidente.
 Fixons $q$. Si le joueur 1 joue $H$ pur, il espère $u_H$ ; s'il joue $B$ pur, il
 espère $u_B$. S'il dose avec $p$, son gain espéré est $p\,u_H+(1-p)\,u_B$ : un point
 sur le segment qui relie $u_B$ à $u_H$.
@@ -140,7 +139,7 @@ Plot.plot({
 })
 ```
 
-Deux conséquences que vous réutiliserez tout le semestre.
+Deux conséquences.
 
 1. **Un mélange ne peut jamais faire mieux que le meilleur de ses ingrédients.** Le
    point rouge est toujours entre les deux points bruns. Si $u_H>u_B$, la seule

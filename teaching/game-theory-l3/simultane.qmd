@@ -64,7 +64,7 @@ choisissent chacune une stratégie de gamme. Gains (entreprise 1 ; entreprise 2)
 
 1. Écrire $S_1$ et $S_2$.
 2. Quelles stratégies survivent à l'élimination itérée des stratégies strictement
-   dominées (EISSD) ?
+   dominées ?
 3. Le résultat dépend-il de l'ordre dans lequel on élimine ?
 
 :::: {.callout-tip collapse="true"}
@@ -185,8 +185,8 @@ $H$ gagne contre $G$ mais perd contre $D$ ; $M$ gagne contre $C$ ; $B$ gagne con
 Aucune ligne ne bat une autre partout. Gains du joueur 2 : $G$ : $3,2,0$ ;
 $C$ : $1,5,5$ ; $D$ : $2,3,3$. $C$ bat $D$ contre $M$ et $B$ ($5>3$ et $5>3$) mais
 pas contre $H$ ($1<2$) ; $G$ est meilleure que $C$ contre $H$ seulement.
-**Aucune stratégie strictement dominée** : l'EISSD n'élimine rien et ne dit rien
-ici. Il faut un autre outil.
+**Aucune stratégie strictement dominée** : l'élimination itérée des stratégies
+strictement dominées ne retire rien et ne dit rien ici. Il faut un autre outil.
 
 **Étape 2. Souligner les meilleures réponses.** On procède **colonne par colonne**
 pour le joueur 1, **ligne par ligne** pour le joueur 2.
@@ -554,13 +554,11 @@ brsF = br2x2(Af, Bf)
 
 ## Ce qu'il faut savoir refaire seul
 
-1. Dire, pour un jeu donné, si l'EISSD s'applique, et l'appliquer en citant à
-   chaque tour **qui** domine **qui** et **contre quoi**.
+1. Dire, pour un jeu donné, si l'élimination itérée des stratégies strictement
+   dominées s'applique, et l'appliquer en citant à chaque tour **qui** domine **qui** et **contre quoi**.
 2. Souligner les meilleures réponses sans rien oublier : colonne par colonne pour le
    joueur ligne, ligne par ligne pour le joueur colonne.
 3. Pour un équilibre mixte, écrire explicitement $\sigma_1=(p,1-p)$ et
    $\sigma_2=(q,1-q)$, puis **l'indifférence de l'autre joueur**.
 4. Donner l'équilibre comme un **profil complet** : $(\sigma_1^*,\sigma_2^*)$, pas
    « $p=1/3$ ».
-5. Interpréter : multiplicité, comparaison de Pareto, qui gagne et qui perd quand un
-   paramètre change.
