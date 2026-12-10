@@ -37,7 +37,7 @@ yet we study them apart.
 I am a PhD candidate at **Paris Nanterre University**, in the **EconomiX**
 research centre, supervised by **Lionel Ragot**. My thesis asks how technical
 change, human capital and immigration interact in the labour market, using
-French administrative data accessed through the CASD.
+French administrative data.
 
 I came to economics through its philosophy: before this thesis I worked on
 Samuelson's expected utility concept at Paris 1 Panthéon-Sorbonne, and spent a
