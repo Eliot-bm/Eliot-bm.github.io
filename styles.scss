@@ -231,6 +231,14 @@ img.plate {
   // Un tableau plus large que l'ecran defile dans son cadre, au lieu de faire
   // defiler toute la page de cote (simultane.qmd : 470 px dans 375).
   main table.table { display: block; overflow-x: auto; }
+
+  // Meme regle pour les equations centrees des corrections.
+  mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 0;
+  }
 }
 
 @media print {

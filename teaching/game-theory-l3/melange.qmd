@@ -3,6 +3,7 @@ title: "Stratégies mixtes : deux laboratoires"
 subtitle: "Voir l'indifférence, puis voir ce qu'un test ne sépare pas"
 description: "Deux manipulations : une matrice augmentée où l'on cherche soi-même le mélange qui rend l'adversaire indifférent, et une simulation où l'on compte combien de jeux-points « contredisent » l'équilibre par pur hasard."
 categories: [théorie des jeux, stratégies mixtes, L3]
+draft: true
 ---
 
 Cette page est un **brouillon pilote** : deux manipulations, sans la leçon qui
