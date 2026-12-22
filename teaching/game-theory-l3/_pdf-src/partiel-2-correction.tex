@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\input{preambule}
+\input{preambule-td}
+\hypersetup{pdftitle={Partiel blanc 2 : correction}}
+\begin{document}
+
+\entete{Correction}{Partiel blanc n° 2}{Correction complète et barème}
+\section*{Exercice 1. Contrôle fiscal (5 points)}
+
+\begin{rappel}
+Un contribuable doit un impôt de \(40\). Il déclare honnêtement (\(H\)) ou fraude (\(F\)).
+L'administration contrôle (\(C\)) ou non (\(N\)). Un contrôle lui coûte \(10\). Un fraudeur non
+contrôlé ne paie rien ; contrôlé, il paie l'impôt et une amende de \(40\). L'amende va au
+budget de l'État : elle ne figure pas dans le gain de l'administration. Gains
+(contribuable ; administration) :
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+& \(C\) & \(N\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(H\) & (−40 ; 30) & (−40 ; 40) \\
+\(F\) & (−80 ; 30) & (0 ; 0) \\
+\end{longtable}
+}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Montrez qu'il n'y a pas d'équilibre en stratégies pures. (1 pt)
+\item
+  Équilibre mixte : probabilités de fraude et de contrôle, gains. (1,5 pt)
+\item
+  L'amende passe à \(120\). Qu'est-ce qui change ? Interprétez. (1 pt)
+\item
+  Amende de \(40\). Une proportion \(\theta\in\,]0,1[\) des contribuables est « civique » et
+  déclare toujours honnêtement ; les autres ont les gains ci-dessus. L'administration ne
+  connaît pas le type et contrôle avec probabilité \(a\). Équilibre de Nash bayésien selon
+  \(\theta\) ? Comment varie la fraude totale ? (1,5 pt)
+\end{enumerate}
+\end{rappel}
+
+\subsection*{Correction}
+\textbf{1.} Contribuable : \(H\) face à \(C\), \(F\) face à \(N\). Administration : \(N\) face à \(H\), \(C\)
+face à \(F\). Aucune case n'est une meilleure réponse mutuelle (1).
+
+\textbf{2.} Soit \(f\) la probabilité de fraude, \(a\) celle de contrôle. Contribuable
+indifférent : \(-40=-80a\), donc \(a=1/2\). Administration indifférente : \(30=40(1-f)\), donc
+\(f=1/4\). Gains : \((-40\,;30)\) (1,5).
+
+\textbf{3.} \(-40=-160a\), donc \(a=1/4\). La fraude reste à \(1/4\) : l'amende n'entre pas dans le
+gain de l'administration. Une amende plus lourde économise des contrôles sans réduire la
+fraude (1).
+
+\textbf{4.} Seul l'opportuniste choisit ; il fraude avec probabilité \(f\). La part des
+fraudeurs dans la population est \(s=(1-\theta)f\) (0,5).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\(\theta<3/4\) :} \(a=1/2\) et \(s=1/4\), soit \(f=\dfrac{1}{4(1-\theta)}\). La fraude totale
+  ne dépend pas de \(\theta\) : plus il y a de civiques, plus les autres fraudent (0,5).
+\item
+  \textbf{\(\theta>3/4\) :} même si tous les opportunistes fraudent, \(s=1-\theta<1/4\) :
+  l'administration ne contrôle plus (\(a=0\)), \(f=1\), et la fraude totale \(1-\theta\)
+  décroît (0,5).
+\item
+  \textbf{\(\theta=3/4\) (cas limite) :} \(f=1\), et tout \(a\in[0,1/2]\) est un équilibre.
+\end{itemize}
+
+\emph{Erreurs fréquentes :} choisir une probabilité pour rendre son propre auteur
+indifférent ; mettre l'amende dans le gain de l'administration.
+
+\section*{Exercice 2. Dissuasion à l'entrée (4 points)}
+
+\begin{rappel}
+L'entreprise 1 est installée sur un marché de demande \(P=120-Q\). L'entreprise 2 peut
+entrer. Coût marginal commun : \(20\). Entrer coûte un coût fixe \(f\). L'entreprise 1 choisit
+d'abord \(q_1\), observée et irréversible ; l'entreprise 2 entre ou non, puis choisit \(q_2\).
+Indifférente, elle n'entre pas.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(f=0\). ENPSJ : quantités et profits. Comparez au profit de Cournot de l'entreprise 1
+  (\(q_1=q_2=100/3\)). (1 pt)
+\item
+  \(f=400\). Meilleure réponse de l'entreprise 2. Montrez qu'elle entre si et seulement si
+  \(q_1<60\). (1 pt)
+\item
+  \(f=400\). Quelle quantité choisit l'entreprise 1 ? Comparez accommoder et dissuader.
+  Écrivez l'ENPSJ complet. (1,5 pt)
+\item
+  \(f=25\). Même question, en quelques lignes. Que conclure sur le coût d'entrée ?
+  (0,5 pt)
+\end{enumerate}
+\end{rappel}
+
+\subsection*{Correction}
+\textbf{1.} \(q_2=(100-q_1)/2\). L'entreprise 1 maximise \(q_1(100-q_1)/2\) : \(q_1=50\), \(q_2=25\),
+prix \(45\), \(\pi_1=1\,250\), \(\pi_2=625\). À Cournot, \(\pi_1\approx1\,111\) : le premier
+joueur gagne environ \(139\) (1).
+
+\textbf{2.} Si elle entre : \(q_2=(100-q_1)/2\) et gain net
+\(\big((100-q_1)/2\big)^2-400\), strictement positif si et seulement si \(q_1<60\) (1).
+
+\textbf{3.} Accommoder : \(q_1=50\), profit \(1\,250\). Dissuader : il faut \(q_1\ge60\) ; le profit
+\(q_1(100-q_1)\) décroît au-delà de \(50\), donc \(q_1=60\) et \(\pi_1=2\,400\). L'entreprise 1
+dissuade (0,5 comparaison, 0,5 choix).
+
+\textbf{ENPSJ} (0,5) : l'entreprise 1 joue \(q_1=60\) ; l'entreprise 2 entre et produit
+\((100-q_1)/2\) si \(q_1<60\), n'entre pas si \(q_1\ge60\). L'entreprise 1 produit plus que la
+quantité de monopole (\(50\)) pour dissuader.
+
+\textbf{4.} L'entreprise 2 entre si \(q_1<90\). Dissuader rapporte \(90\times10=900<1\,250\) :
+l'entreprise 1 accommode. Dissuader ne paie que si le coût d'entrée est assez élevé
+(\(f\) au-dessus d'environ \(54\)) (0,5).
+
+\emph{Erreur fréquente :} décrire l'issue sans la stratégie de l'entrant hors du chemin
+d'équilibre.
+
+\section*{Exercice 3. Guerre tarifaire répétée (5 points)}
+
+\begin{rappel}
+Deux compagnies choisissent à chaque période un tarif haut (\(H\)), moyen (\(M\)) ou bas
+(\(B\)) :
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+& \(H\) & \(M\) & \(B\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(H\) & (6 ; 6) & (2 ; 7) & (0 ; 9) \\
+\(M\) & (7 ; 2) & (4 ; 4) & (1 ; 3) \\
+\(B\) & (9 ; 0) & (3 ; 1) & (2 ; 2) \\
+\end{longtable}
+}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Élimination itérée des stratégies strictement dominées, puis équilibres de Nash purs.
+  (1,5 pt)
+\item
+  Jeu répété à l'infini, facteur \(\delta\). Gâchette : \(H\) tant que \((H,H)\) a été joué,
+  sinon \(B\) pour toujours. Seuil de \(\delta\) pour un ENPSJ ? Crédibilité ? (1,5 pt)
+\item
+  Même question si la punition est \((M,M)\) pour toujours. Comparez. (1 pt)
+\item
+  Punition de deux périodes de \((B,B)\), puis retour à \((H,H)\). Seuil ? (1 pt)
+\end{enumerate}
+\end{rappel}
+
+\subsection*{Correction}
+\textbf{1.} \(H\) est strictement dominée par \(M\) (et aussi par \(B\)) : on la supprime (0,5). Dans
+\(\{M,B\}\times\{M,B\}\), plus rien n'est dominé. Équilibres : \((M,M)\), gains \((4\,;4)\), et
+\((B,B)\), gains \((2\,;2)\). \((H,H)\) est préférée par les deux mais n'est pas un équilibre
+(1).
+
+\textbf{2.} Coopérer : \(6/(1-\delta)\). La meilleure déviation est \(B\) : \(9+2\delta/(1-\delta)\).
+Stable si \(6\ge9(1-\delta)+2\delta\), soit \(\delta\ge3/7\). Crédible car \((B,B)\) est un
+équilibre du jeu de base (1,5).
+
+\textbf{3.} \(6\ge9(1-\delta)+4\delta\), soit \(\delta\ge3/5\). La punition est moins dure, il faut
+être plus patient (1).
+
+\textbf{4.} \(6(1+\delta+\delta^2)\ge9+2\delta+2\delta^2\), soit \(\delta^2+\delta-\tfrac34\ge0\),
+donc \(\delta\ge1/2\). Ordre : \(3/7<1/2<3/5\) (1).
+
+\emph{Erreurs fréquentes :} conclure « pas de coopération » parce que \(H\) est dominée dans le
+jeu de base ; ne pas justifier la crédibilité.
+
+\section*{Exercice 4. Gestion d'un hôtel (6 points)}
+
+\begin{rappel}
+Un propriétaire (neutre au risque) confie un hôtel à un directeur, dont l'effort \(e_H\) ou
+\(e_L\) est inobservable. Profit brut et probabilités :
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Effort & \(g=116\) & \(m=52\) & \(b=16\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(e_H\) & 0,4 & 0,4 & 0,2 \\
+\(e_L\) & 0,1 & 0,3 & 0,6 \\
+\end{longtable}
+}
+
+Utilité du directeur : \(\sqrt w-d(e)\), avec \(d(e_H)=2\), \(d(e_L)=0\), et \(0\) s'il refuse. Un
+salaire ne peut pas être négatif. Le propriétaire gagne le profit brut moins le salaire.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Salaire fixe : quel effort, quel salaire, quel profit espéré ? (0,5 pt)
+\item
+  Franchise : le directeur verse \(f\) et garde le reste. Plus grande franchise possible ?
+  Effort choisi, profit du propriétaire ? (1,5 pt)
+\item
+  Si l'effort était observable, quel contrat pour obtenir \(e_H\) ? Profit ? (0,5 pt)
+\item
+  Effort inobservable, on veut \(e_H\). Avec \(u_j=\sqrt{w_j}\) : (a) contraintes
+  d'incitation et de participation ; (b) on pose \(w_b=0\) et on admet que la participation
+  n'est pas saturée : déterminez \(w_g\) et \(w_m\) ; (c) vérifiez, calculez le profit et
+  comparez. (2,5 pts)
+\item
+  Ici seulement, sous \(e_L\) la probabilité de \(m\) est \(p\) et celle de \(b\) est \(0{,}9-p\).
+  Calculez les ratios de vraisemblance de \(g\) et \(m\). Pour quels \(p\) paie-t-on \(g\) plus
+  que \(m\) ? (1 pt)
+\end{enumerate}
+\end{rappel}
+
+\subsection*{Correction}
+\textbf{1.} Le directeur choisit \(e_L\). Le propriétaire paie le minimum, \(w=0\). Profit espéré :
+\(36{,}8\) (0,5).
+
+\textbf{2.} \(w_j=j-f\ge0\) impose \(f\le16\). Salaires \((100\,;36\,;0)\), utilités \((10\,;6\,;0)\)
+(0,5). \(EU(e_H)=4{,}4\) et \(EU(e_L)=2{,}8\) : il choisit \(e_H\) et accepte (0,5). Le profit
+est \(16<36{,}8\) : le salaire fixe vaut mieux (0,5).
+
+\textbf{3.} Assurance complète : \(\sqrt w=2\), \(w=4\). Profit : \(70{,}4-4=66{,}4\) (0,5).
+
+\textbf{4.} (a) Incitation : \(0{,}3u_g+0{,}1u_m-0{,}4u_b\ge2\). Participation :
+\(0{,}4u_g+0{,}4u_m+0{,}2u_b-2\ge0\) (0,5).
+(b) Avec \(u_b=0\), \(u_m=20-3u_g\). On minimise \(0{,}4u_g^2+0{,}4u_m^2\) : \(u_g=6\), \(u_m=2\),
+donc \(w_g=36\), \(w_m=4\), \(w_b=0\) (1).
+(c) Participation : \(0{,}4\times6+0{,}4\times2-2=1{,}2\ge0\). Salaire espéré \(16\), profit
+\(54{,}4\), contre \(36{,}8\), \(16\) et \(66{,}4\). Le coût d'agence est \(12\), dont une prime de
+risque de \(5{,}76\) et une rente de \(6{,}24\) due au plancher des salaires (1).
+
+\textbf{5.} Ratios : \(0{,}4/0{,}1=4\) pour \(g\), \(0{,}4/p\) pour \(m\) (0,5). On paie \(g\) plus que
+\(m\) si et seulement si \(4>0{,}4/p\), soit \(p>0{,}1\). Le salaire ne croît avec le profit que
+si les ratios de vraisemblance croissent (0,5).
+
+\emph{Erreurs fréquentes :} plafonner la franchise autrement qu'au plus petit profit ; calculer
+l'espérance du salaire sur \(u\) au lieu de \(w=u^2\).
+
+\end{document}

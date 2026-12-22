@@ -1,0 +1,315 @@
+\documentclass[11pt,a4paper]{article}
+\input{preambule}
+\input{preambule-td}
+\hypersetup{pdftitle={TD 3 : correction}}
+\begin{document}
+
+\entete{Correction}{TD 3. Jeux à information incomplète}{Équilibre de Nash bayésien : les cinq exercices}
+\section*{Exercice 1. Un poker simple}
+
+\begin{rappel}
+La Nature donne au joueur 1 un as (probabilité \(2/3\)) ou un roi (\(1/3\)). Le joueur 1
+voit sa carte et mise (\(B\)) ou se couche (\(F\)) : se coucher donne \((-1\,;1)\). S'il mise,
+le joueur 2, qui ignore la carte, suit (\(S\)) ou se couche (\(C\)). Se coucher donne
+\((1\,;-1)\) ; suivre donne \((2\,;-2)\) si le joueur 1 a l'as, \((-2\,;2)\) s'il a le roi.
+\end{rappel}
+
+\subsection*{Correction}
+\textbf{Forme extensive.}
+
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},pt/.style={circle,fill=ink,inner sep=1.6pt}]
+\node[pt,label=above:Nature] (n) at (0,0) {};
+\node[pt,label=left:J1] (a) at (-3.6,-1.5) {};
+\node[pt,label=right:J1] (k) at (3.6,-1.5) {};
+\node (fa) at (-5.4,-3.2) {$(-1\,;1)$};
+\node (fk) at (5.4,-3.2) {$(-1\,;1)$};
+\node[pt] (ba) at (-2,-3.2) {};
+\node[pt] (bk) at (2,-3.2) {};
+\node (sa) at (-3,-4.9) {$(2\,;-2)$};
+\node (ca) at (-1,-4.9) {$(1\,;-1)$};
+\node (sk) at (1,-4.9) {$(-2\,;2)$};
+\node (ck) at (3,-4.9) {$(1\,;-1)$};
+\draw (n) -- node[above left] {as $(2/3)$} (a);
+\draw (n) -- node[above right] {roi $(1/3)$} (k);
+\draw (a) -- node[left] {$F$} (fa);
+\draw (a) -- node[right] {$B$} (ba);
+\draw (k) -- node[left] {$B$} (bk);
+\draw (k) -- node[right] {$F$} (fk);
+\draw (ba) -- node[left] {$S$} (sa);
+\draw (ba) -- node[right] {$C$} (ca);
+\draw (bk) -- node[left] {$S$} (sk);
+\draw (bk) -- node[right] {$C$} (ck);
+\draw[dashed] (ba) -- node[above] {J2} (bk);
+\end{tikzpicture}
+\end{center}
+
+
+\textbf{Forme stratégique bayésienne.} Le joueur 1 a deux types, donc \(2\times2=4\)
+stratégies, notées (action avec l'as, action avec le roi). Le joueur 2 en a deux. Chaque
+case est un \textbf{gain espéré} : par exemple
+\((BB,S) : \tfrac23\cdot2+\tfrac13\cdot(-2)=\tfrac23\).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+& \(S\) & \(C\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(BB\) & \((2/3\,;-2/3)\) & \((1\,;-1)\) \\
+\(BF\) & \((1\,;-1)\) & \((1/3\,;-1/3)\) \\
+\(FB\) & \((-4/3\,;4/3)\) & \((-1/3\,;1/3)\) \\
+\(FF\) & \((-1\,;1)\) & \((-1\,;1)\) \\
+\end{longtable}
+}
+
+\textbf{Équilibre.} \(FB\) et \(FF\) sont strictement dominées par \(BB\) : avec l'as, on mise
+toujours. Reste un \(2\times2\) sans équilibre pur (les meilleures réponses tournent). Soit
+\(p\) la probabilité de \(BB\) et \(q\) celle de \(S\).
+
+\begin{itemize}
+\tightlist
+\item
+  Joueur 2 indifférent :
+  \(-\tfrac23p-(1-p)=-p-\tfrac13(1-p)\), soit \(p^*=\tfrac23\).
+\item
+  Joueur 1 indifférent :
+  \(\tfrac23q+(1-q)=q+\tfrac13(1-q)\), soit \(q^*=\tfrac23\).
+\end{itemize}
+
+\textbf{Équilibre de Nash bayésien :} avec l'as, le joueur 1 mise ; avec le roi, il mise avec
+probabilité \(2/3\) ; le joueur 2 suit avec probabilité \(2/3\). Gains espérés :
+\((7/9\,;-7/9)\).
+
+\textbf{Interprétation.} Miser avec un roi, c'est bluffer. S'il ne bluffait jamais, une mise
+révélerait l'as et le joueur 2 se coucherait toujours. S'il bluffait toujours, le joueur 2
+suivrait toujours.
+
+\section*{Exercice 2. Un jeu bayésien avec un paramètre}
+
+\begin{rappel}
+Le joueur 1 est de type haut (probabilité \(p\)) ou bas (\(1-p\)). Il choisit \(x\) ou \(y\)
+(type haut), \(x'\) ou \(y'\) (type bas). Le joueur 2 ne voit ni le type ni l'action et répond
+\(a\) ou \(b\). Gains (joueur 1 ; joueur 2), lus sur l'arbre de la fiche :
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Type haut & \(a\) & \(b\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(x\) & (3 ; 1) & (1 ; 3) \\
+\(y\) & (2 ; 1) & (5 ; 2) \\
+\end{longtable}
+}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Type bas & \(a\) & \(b\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(x'\) & (2 ; 3) & (1 ; 2) \\
+\(y'\) & (3 ; 1) & (4 ; 0) \\
+\end{longtable}
+}
+
+Questions : un équilibre pour \(p=0{,}75\), puis tous les équilibres selon \(p\)
+(on suppose \(0<p<1\)).
+\end{rappel}
+
+\subsection*{Correction}
+\textbf{Le type bas est vite réglé.} \(y'\) domine strictement \(x'\) (\(3>2\) et \(4>1\)). Il joue
+toujours \(y'\).
+
+\textbf{Le joueur 2.} Soit \(s\) la probabilité que le type haut joue \(x\). Puisque le type bas
+joue \(y'\) :
+
+\begin{itemize}
+\tightlist
+\item
+  \(U_2(a)=p\cdot1+(1-p)\cdot1=1\) ;
+\item
+  \(U_2(b)=p\,\big(3s+2(1-s)\big)+(1-p)\cdot0=p\,(2+s)\).
+\end{itemize}
+
+Il préfère \(b\) si \(p(2+s)>1\).
+
+\textbf{Le type haut.} Si \(q\) est la probabilité de \(a\) :
+\(U(x)=3q+(1-q)\) et \(U(y)=2q+5(1-q)\). Il préfère \(x\) si \(q>4/5\), \(y\) si \(q<4/5\).
+
+\textbf{Question 1, \(p=3/4\).} \(U_2(b)=\tfrac34(2+s)\ge\tfrac32>1\) : le joueur 2 joue \(b\). Le
+type haut répond \(y\). \textbf{Équilibre :} \(\big((y,y'),\,b\big)\).
+
+\textbf{Question 2, tous les équilibres.}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(p\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type haut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type bas
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Joueur 2
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(p<1/3\) & \(x\) & \(y'\) & \(a\) \\
+\(p=1/3\) & \(x\) & \(y'\) & \(a\) avec probabilité \(q\in[4/5\,;1]\) \\
+\(1/3<p<1/2\) & \(x\) avec probabilité \(s=\frac1p-2\) & \(y'\) & \(a\) avec probabilité \(4/5\) \\
+\(p=1/2\) & \(y\) & \(y'\) & \(a\) avec probabilité \(q\in[0\,;4/5]\) \\
+\(p>1/2\) & \(y\) & \(y'\) & \(b\) \\
+\end{longtable}
+}
+
+La ligne du milieu : aucun équilibre pur (\(a\) pousse vers \(x\), qui exige \(p<1/3\) pour
+garder \(a\) ; \(b\) pousse vers \(y\), qui exige \(p>1/2\)). On cherche alors le mélange : le
+joueur 2 est indifférent si \(p(2+s)=1\), le type haut si \(q=4/5\).
+
+\section*{Exercice 3. Cournot avec un coût privé}
+
+\begin{rappel}
+Demande \(P=a-Q\), avec \(Q=q_1+q_2\). La firme 1 a un coût marginal \(c\), connu de tous. La
+firme 2 a un coût \(c_H\) avec probabilité \(\theta\) et \(c_L<c_H\) avec probabilité
+\(1-\theta\) ; elle seule le connaît. On suppose les quantités positives.
+\end{rappel}
+
+\subsection*{Correction}
+\textbf{Question 1. La firme 2}, qui connaît son coût, a \textbf{une meilleure réponse par type}.
+Le type \(c_i\) maximise \((a-q_1-q_2-c_i)\,q_2\) :
+\[q_2(c_H)=\frac{a-c_H-q_1}{2},\qquad q_2(c_L)=\frac{a-c_L-q_1}{2}.\]
+
+\textbf{Question 2. La firme 1} ne sait pas quel type elle affronte. Elle maximise son
+\textbf{espérance} de profit :
+\[\theta\,(a-q_1-q_2(c_H)-c)\,q_1+(1-\theta)\,(a-q_1-q_2(c_L)-c)\,q_1,\]
+d'où
+\[q_1=\frac{a-c-\big[\theta q_2(c_H)+(1-\theta)q_2(c_L)\big]}{2}.\]
+
+\textbf{Question 3. Résolution.} La quantité espérée de la firme 2 est
+\(\mathbb E[q_2]=\tfrac12\big(a-\bar c-q_1\big)\), où \(\bar c=\theta c_H+(1-\theta)c_L\). En
+remplaçant dans l'équation de la firme 1 :
+\[q_1^*=\frac{a-2c+\theta c_H+(1-\theta)c_L}{3}.\]
+On reporte dans chaque meilleure réponse :
+\[q_2^*(c_H)=\frac{a-2c_H+c}{3}+\frac{(1-\theta)(c_H-c_L)}{6},\qquad
+q_2^*(c_L)=\frac{a-2c_L+c}{3}-\frac{\theta\,(c_H-c_L)}{6}.\]
+
+\textbf{Interprétation.} En information complète, on aurait \(q_2=(a-2c_i+c)/3\). La firme à
+coût élevé produit ici \textbf{davantage} : sa rivale la croit peut-être efficace et produit
+moins. La firme à coût faible produit moins, pour la raison inverse.
+
+\section*{Exercice 4. Bertrand avec un coût privé}
+
+\begin{rappel}
+Demandes \(q_1=22-2p_1+p_2\) et \(q_2=22-2p_2+p_1\). Coût marginal de la firme 1 : \(10\). Coût
+de la firme 2 : \(c\). En information incomplète, \(c=14\) ou \(c=6\) avec probabilité \(1/2\)
+chacun, et seule la firme 2 le connaît.
+\end{rappel}
+
+\subsection*{Correction}
+\textbf{Question 1. Forme stratégique} (information complète). Joueurs : les deux firmes.
+Stratégies : un prix \(p_i\ge0\). Gains :
+\[\pi_1=(p_1-10)(22-2p_1+p_2),\qquad\pi_2=(p_2-c)(22-2p_2+p_1).\]
+
+\textbf{Question 2.} Les conditions du premier ordre donnent
+\[p_1=\frac{42+p_2}{4},\qquad p_2=\frac{22+2c+p_1}{4}.\]
+
+\textbf{Question 3, \(c=10\).} Par symétrie \(p=(42+p)/4\), donc \(p^*=14\). Chaque firme vend \(8\)
+et gagne \(32\).
+
+\textbf{Question 4.} La firme 1 ne connaît pas \(p_2\), mais son profit est linéaire en \(p_2\) :
+il suffit de l'espérance.
+\[p_1=\frac{42+\frac12\big(p_2(14)+p_2(6)\big)}{4},\qquad
+p_2(14)=\frac{50+p_1}{4},\qquad p_2(6)=\frac{34+p_1}{4}.\]
+
+\textbf{Question 5.} \(\mathbb E[p_2]=(42+p_1)/4\), d'où \(p_1^*=14\), puis \(p_2^*(14)=16\) et
+\(p_2^*(6)=12\). L'équilibre de Nash bayésien est \(\big(14\,;\,16,\,12\big)\).
+
+Profits : la firme 1 vend \(10\) ou \(6\) et gagne \(40\) ou \(24\), soit \(32\) en moyenne. La
+firme 2 gagne \(8\) (coût \(14\)) ou \(72\) (coût \(6\)), soit \(40\) en moyenne.
+
+\textbf{Discussion.} La firme 2 gagne en moyenne \(40\), contre \(32\) à la question 3. Cet écart
+\textbf{ne mesure pas} la valeur de son information. Si le coût était public, les prix seraient
+\((218/15\,;\,242/15)\) pour \(c=14\) et \((202/15\,;\,178/15)\) pour \(c=6\), et la firme 2
+gagnerait environ \(39\) en moyenne. L'essentiel de l'écart avec \(32\) vient de ce que son
+profit est convexe en son coût : elle adapte son prix à \(c\). Le secret lui rapporte
+environ \(1\).
+
+\section*{Exercice 5. Les stratégies mixtes revisitées}
+
+\begin{rappel}
+Bataille des sexes avec des gains un peu incertains. Joueurs \(A\) et \(B\) ; \(t_A\) et \(t_B\)
+sont privés, uniformes sur \([0,x]\), indépendants.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+\(A\) \textbackslash{} \(B\) & Opéra & Boxe \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Opéra} & \((2+t_A\,;\,1)\) & \((0\,;\,0)\) \\
+\textbf{Boxe} & \((0\,;\,0)\) & \((1\,;\,2+t_B)\) \\
+\end{longtable}
+}
+
+\(A\) joue Opéra si \(t_A>a\), \(B\) joue Boxe si \(t_B>b\).
+\end{rappel}
+
+\subsection*{Correction}
+\textbf{Question 1. Le jeu bayésien.} Actions : \(\{\)Opéra, Boxe\(\}\) pour chacun. Types :
+\(t_A,t_B\in[0,x]\). Croyances : chacun sait que le type de l'autre est uniforme sur
+\([0,x]\). Gains : ceux du tableau. Une stratégie est une \textbf{fonction} qui associe une
+action à chaque type.
+
+\textbf{Question 2. Gains espérés.} Avec les stratégies à seuil, \(A\) joue Opéra avec
+probabilité \(1-a/x\) et \(B\) joue Boxe avec probabilité \(1-b/x\).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Gain espéré & s'il joue Opéra & s'il joue Boxe \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Joueur \(A\), type \(t_A\) & \(\frac bx(2+t_A)\) & \(1-\frac bx\) \\
+Joueur \(B\), type \(t_B\) & \(1-\frac ax\) & \(\frac ax(2+t_B)\) \\
+\end{longtable}
+}
+
+\textbf{Question 3. Les seuils.} \(A\) préfère Opéra si
+\(\frac bx(2+t_A)\ge1-\frac bx\), c'est-à-dire \(t_A\ge\frac xb-3\). Il faut donc
+\(a=\frac xb-3\). De même \(b=\frac xa-3\). Les deux équations donnent \(ab=x-3b=x-3a\), donc
+\(a=b\) et \(a^2+3a-x=0\) :
+\[a^*=b^*=\frac{-3+\sqrt{9+4x}}{2}.\]
+On retient la racine positive ; elle est bien dans \([0,x]\).
+
+\textbf{Question 4. Quand \(x\to0\).} La probabilité que \(A\) joue Opéra, et que \(B\) joue Boxe,
+vaut
+\[1-\frac{a^*}{x}=1-\frac{-3+\sqrt{9+4x}}{2x}\;\longrightarrow\;1-\frac13=\frac23,\]
+car \(\sqrt{9+4x}\approx3+\frac{2x}{3}\).
+
+\textbf{Interprétation.} \(2/3\) est exactement la probabilité de l'équilibre mixte de la
+bataille des sexes sans incertitude. Chaque joueur joue ici une stratégie \textbf{pure}, qui
+dépend de son type ; vu par l'autre, il a l'air de tirer au sort. C'est la
+\emph{purification} des stratégies mixtes. Les deux profils « toujours Opéra » et « toujours
+Boxe » sont aussi des équilibres.
+
+\end{document}

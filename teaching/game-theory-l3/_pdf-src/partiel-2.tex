@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\input{preambule}
+\input{preambule-td}
+\hypersetup{pdftitle={Partiel blanc 2 : sujet}}
+\begin{document}
+
+\entete{Sujet}{Partiel blanc n° 2}{Jeux et information}
+\emph{Durée : 1 h 30. Documents et calculatrice non autorisés. Barème indicatif sur 20 points. Toute réponse doit être justifiée.}
+
+\section*{Exercice 1. Contrôle fiscal (5 points)}
+Un contribuable doit un impôt de \(40\). Il déclare honnêtement (\(H\)) ou fraude (\(F\)).
+L'administration contrôle (\(C\)) ou non (\(N\)). Un contrôle lui coûte \(10\). Un fraudeur non
+contrôlé ne paie rien ; contrôlé, il paie l'impôt et une amende de \(40\). L'amende va au
+budget de l'État : elle ne figure pas dans le gain de l'administration. Gains
+(contribuable ; administration) :
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+& \(C\) & \(N\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(H\) & (−40 ; 30) & (−40 ; 40) \\
+\(F\) & (−80 ; 30) & (0 ; 0) \\
+\end{longtable}
+}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Montrez qu'il n'y a pas d'équilibre en stratégies pures. (1 pt)
+\item
+  Équilibre mixte : probabilités de fraude et de contrôle, gains. (1,5 pt)
+\item
+  L'amende passe à \(120\). Qu'est-ce qui change ? Interprétez. (1 pt)
+\item
+  Amende de \(40\). Une proportion \(\theta\in\,]0,1[\) des contribuables est « civique » et
+  déclare toujours honnêtement ; les autres ont les gains ci-dessus. L'administration ne
+  connaît pas le type et contrôle avec probabilité \(a\). Équilibre de Nash bayésien selon
+  \(\theta\) ? Comment varie la fraude totale ? (1,5 pt)
+\end{enumerate}
+
+\section*{Exercice 2. Dissuasion à l'entrée (4 points)}
+L'entreprise 1 est installée sur un marché de demande \(P=120-Q\). L'entreprise 2 peut
+entrer. Coût marginal commun : \(20\). Entrer coûte un coût fixe \(f\). L'entreprise 1 choisit
+d'abord \(q_1\), observée et irréversible ; l'entreprise 2 entre ou non, puis choisit \(q_2\).
+Indifférente, elle n'entre pas.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(f=0\). ENPSJ : quantités et profits. Comparez au profit de Cournot de l'entreprise 1
+  (\(q_1=q_2=100/3\)). (1 pt)
+\item
+  \(f=400\). Meilleure réponse de l'entreprise 2. Montrez qu'elle entre si et seulement si
+  \(q_1<60\). (1 pt)
+\item
+  \(f=400\). Quelle quantité choisit l'entreprise 1 ? Comparez accommoder et dissuader.
+  Écrivez l'ENPSJ complet. (1,5 pt)
+\item
+  \(f=25\). Même question, en quelques lignes. Que conclure sur le coût d'entrée ?
+  (0,5 pt)
+\end{enumerate}
+
+\section*{Exercice 3. Guerre tarifaire répétée (5 points)}
+Deux compagnies choisissent à chaque période un tarif haut (\(H\)), moyen (\(M\)) ou bas
+(\(B\)) :
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+& \(H\) & \(M\) & \(B\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(H\) & (6 ; 6) & (2 ; 7) & (0 ; 9) \\
+\(M\) & (7 ; 2) & (4 ; 4) & (1 ; 3) \\
+\(B\) & (9 ; 0) & (3 ; 1) & (2 ; 2) \\
+\end{longtable}
+}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Élimination itérée des stratégies strictement dominées, puis équilibres de Nash purs.
+  (1,5 pt)
+\item
+  Jeu répété à l'infini, facteur \(\delta\). Gâchette : \(H\) tant que \((H,H)\) a été joué,
+  sinon \(B\) pour toujours. Seuil de \(\delta\) pour un ENPSJ ? Crédibilité ? (1,5 pt)
+\item
+  Même question si la punition est \((M,M)\) pour toujours. Comparez. (1 pt)
+\item
+  Punition de deux périodes de \((B,B)\), puis retour à \((H,H)\). Seuil ? (1 pt)
+\end{enumerate}
+
+\section*{Exercice 4. Gestion d'un hôtel (6 points)}
+Un propriétaire (neutre au risque) confie un hôtel à un directeur, dont l'effort \(e_H\) ou
+\(e_L\) est inobservable. Profit brut et probabilités :
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Effort & \(g=116\) & \(m=52\) & \(b=16\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(e_H\) & 0,4 & 0,4 & 0,2 \\
+\(e_L\) & 0,1 & 0,3 & 0,6 \\
+\end{longtable}
+}
+
+Utilité du directeur : \(\sqrt w-d(e)\), avec \(d(e_H)=2\), \(d(e_L)=0\), et \(0\) s'il refuse. Un
+salaire ne peut pas être négatif. Le propriétaire gagne le profit brut moins le salaire.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Salaire fixe : quel effort, quel salaire, quel profit espéré ? (0,5 pt)
+\item
+  Franchise : le directeur verse \(f\) et garde le reste. Plus grande franchise possible ?
+  Effort choisi, profit du propriétaire ? (1,5 pt)
+\item
+  Si l'effort était observable, quel contrat pour obtenir \(e_H\) ? Profit ? (0,5 pt)
+\item
+  Effort inobservable, on veut \(e_H\). Avec \(u_j=\sqrt{w_j}\) : (a) contraintes
+  d'incitation et de participation ; (b) on pose \(w_b=0\) et on admet que la participation
+  n'est pas saturée : déterminez \(w_g\) et \(w_m\) ; (c) vérifiez, calculez le profit et
+  comparez. (2,5 pts)
+\item
+  Ici seulement, sous \(e_L\) la probabilité de \(m\) est \(p\) et celle de \(b\) est \(0{,}9-p\).
+  Calculez les ratios de vraisemblance de \(g\) et \(m\). Pour quels \(p\) paie-t-on \(g\) plus
+  que \(m\) ? (1 pt)
+\end{enumerate}
+
+\end{document}
