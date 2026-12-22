@@ -1,0 +1,100 @@
+\documentclass[11pt,a4paper]{article}
+\input{preambule}
+\input{preambule-td}
+\hypersetup{pdftitle={Partiel blanc 1 : sujet}}
+\begin{document}
+
+\entete{Sujet}{Partiel blanc n° 1}{Jeux et information}
+\emph{Durée : 1 h 30. Documents et calculatrice non autorisés. Barème indicatif sur 20 points. Toute réponse doit être justifiée. On prendra $\sqrt5\approx2{,}24$.}
+
+\section*{Exercice 1. Choix d'un standard (4 points)}
+Deux opérateurs, 1 et 2, décident simultanément d'investir (\(I\)) dans un nouveau réseau
+commun ou d'attendre (\(W\)). Si les deux investissent, chacun gagne \(6\). Si un seul
+investit, il gagne \(0\) (il supporte seul le coût) et l'autre, qui profite du réseau sans
+payer, gagne \(4\). Si aucun n'investit, chacun gagne \(3\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Précisez l'ensemble des joueurs et l'ensemble des stratégies de chaque joueur. Donnez
+  la forme stratégique et les équilibres de Nash en stratégies pures. (1 pt)
+\item
+  Comparez les deux équilibres au sens de Pareto. Quel gain chaque stratégie
+  garantit-elle à un joueur, quoi que fasse l'autre ? Que peut-on en conclure ? (1 pt)
+\item
+  Déterminez les correspondances de meilleure réponse, puis l'équilibre de Nash en
+  stratégies mixtes et les gains espérés. Représentez les correspondances. (2 pts)
+\end{enumerate}
+
+\section*{Exercice 2. Concurrence en prix et coût privé (5 points)}
+Deux entreprises vendent des biens différenciés et se font concurrence en prix, avec
+\(q_1=24-2p_1+p_2\) et \(q_2=24-2p_2+p_1\). Le coût marginal de l'entreprise 1 est \(6\), celui
+de l'entreprise 2 est \(c\). Pas de coût fixe.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Information complète, \(c=6\). Profits, meilleures réponses, équilibre en prix, profits
+  d'équilibre. (1,5 pt)
+\item
+  L'entreprise 2 connaît \(c\). L'entreprise 1 sait seulement que \(c=2\) ou \(c=10\), avec
+  probabilité \(1/2\) chacun. Meilleure réponse de 1 et de chaque type de 2. (1 pt)
+\item
+  Déterminez l'équilibre de Nash bayésien. (1 pt)
+\item
+  Profit espéré de l'entreprise 1 et profit de chaque type de l'entreprise 2. Le profit
+  moyen de l'entreprise 2 dépasse-t-il celui de la question 1 ? Cet écart mesure-t-il la
+  valeur de son information privée ? (1,5 pt)
+\end{enumerate}
+
+\section*{Exercice 3. Deux restaurants et dilemme répété (5 points)}
+Deux restaurants voisins fixent chaque soir un prix haut (\(H\)) ou bas (\(B\)). Si les deux
+fixent \(H\), chacun gagne \(4\). Si un seul fixe \(B\), il gagne \(6\) et l'autre \(0\). Si les
+deux fixent \(B\), chacun gagne \(2\). Le jeu est répété à l'infini, avec le même facteur
+d'actualisation \(\delta\in\,]0,1[\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Forme stratégique à une période et équilibres de Nash. Pourquoi \((H,H)\) n'est-il pas un
+  équilibre ? (1 pt)
+\item
+  Stratégie de la gâchette : jouer \(H\) tant que \((H,H)\) a toujours été joué, sinon \(B\)
+  pour toujours. Valeur minimale de \(\delta\) pour un équilibre parfait en sous-jeux
+  (ENPSJ) ? Pourquoi la menace est-elle crédible ? (1,5 pt)
+\item
+  La punition ne dure qu'une période, puis retour à \((H,H)\). La coopération peut-elle
+  être soutenue ? (1 pt)
+\item
+  La punition dure \(T\) périodes. Condition sur \(\delta\) ? Résolvez pour \(T=2\) ; la
+  coopération est-elle soutenue pour \(\delta=0{,}6\) et \(\delta=0{,}7\) ? Que devient le
+  seuil quand \(T\to\infty\) ? (1,5 pt)
+\end{enumerate}
+
+\section*{Exercice 4. Contrat de travail et effort (6 points)}
+Une firme propose à un travailleur l'un des deux contrats. Contrat 1 : salaire fixe
+\(w=16\). Contrat 2 : \(w_B=49\) si le résultat est bon (\(B\)), \(w_M=4\) s'il est mauvais (\(M\)).
+Le travailleur accepte ou refuse, puis, s'il accepte, choisit un effort élevé \(e_H\) ou
+faible \(e_L\), que la firme n'observe pas. Le résultat est bon avec probabilité \(0{,}8\)
+sous \(e_H\), \(0{,}4\) sous \(e_L\). Utilité du travailleur : \(\sqrt w-c(e)\), avec \(c(e_H)=1\)
+et \(c(e_L)=0\). Recettes : \(120\) si bon, \(40\) si mauvais ; la firme gagne les recettes
+moins le salaire. En cas de refus, les deux gagnent \(0\). Le travailleur accepte s'il est
+indifférent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Représentez le jeu sous forme extensive et calculez les gains (firme ; travailleur)
+  aux huit nœuds terminaux après acceptation. (1,5 pt)
+\item
+  Déterminez l'ENPSJ : effort selon le contrat, acceptation, contrat proposé. (2,5 pts)
+\item
+  En cas de refus, le travailleur perçoit un revenu \(x\ge0\), d'utilité \(\sqrt x\). Pour
+  quels \(x\) accepte-t-il chaque contrat ? Que propose la firme selon \(x\) ? (2 pts)
+\end{enumerate}
+
+\end{document}

@@ -20,8 +20,9 @@ a fait de la théorie des jeux l'outil ordinaire de l'économie.
 
 ## Exercices corrigés et visualisations
 
-Des exercices, qui ne reprennent aucun énoncé des fiches de TD, corrigés
-en détail. La correction est repliée : cherchez d'abord.
+Des exercices corrigés en détail. La correction est repliée : cherchez d'abord.
+Les pages sur les jeux simultanés et séquentiels utilisent des énoncés nouveaux ;
+la dernière accompagne le TD 3.
 
 - [S, s, σ, p : qui est qui ?](notation.qmd) — l'ensemble des
   stratégies, une stratégie, une stratégie mixte, une probabilité, représentés sur un seul jeu.
@@ -29,3 +30,5 @@ en détail. La correction est repliée : cherchez d'abord.
   Nash en stratégies pures, équilibre en stratégies mixtes (4 exercices).
 - [Jeux séquentiels](sequentiel.qmd) — forme extensive,
   backward induction, équilibre parfait en sous-jeux (4 exercices).
+- [TD 3 et partiels blancs](td3-partiels.qmd) — méthode et aides pas à pas, deux
+  sujets d'entraînement de 1 h 30, corrigés complets en PDF.

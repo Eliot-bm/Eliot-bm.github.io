@@ -1,0 +1,221 @@
+---
+title: "TD 3 et partiels blancs : méthode et aides"
+subtitle: "Comprendre comment on attaque chaque exercice, avant de lire le corrigé"
+description: "Méthode pas à pas pour les jeux à information incomplète, les jeux répétés, l'aléa moral et la dissuasion à l'entrée, avec des aides graduées et les corrigés complets en PDF."
+categories: [théorie des jeux, information incomplète, L3]
+---
+
+## Comment travailler avec cette page
+
+1. Lisez l'énoncé et cherchez **quinze minutes sur papier**, même sans aboutir.
+2. Bloqué ? Ouvrez l'**aide 1** (par où commencer). Toujours bloqué ? L'**aide 2** (l'équation
+   à écrire).
+3. Terminez, **vérifiez** avec les réflexes proposés, puis seulement ouvrez le corrigé PDF.
+4. Deux jours plus tard, refaites sans aide les exercices où vous en avez eu besoin.
+
+Lire un corrigé donne l'impression d'avoir compris. Seul l'exercice refait sur feuille
+blanche le prouve.
+
+## Les documents
+
+| | Sujet | Correction complète |
+|---|---|---|
+| TD 3 | la fiche de TD | [PDF, 5 pages](pdf/td3-correction.pdf) |
+| Partiel blanc n° 1 | [PDF, 2 pages](pdf/partiel-1.pdf) | [PDF, 3 pages](pdf/partiel-1-correction.pdf) |
+| Partiel blanc n° 2 | [PDF, 2 pages](pdf/partiel-2.pdf) | [PDF, 3 pages](pdf/partiel-2-correction.pdf) |
+
+## L'idée à comprendre : un joueur ignore quelque chose
+
+Une firme ne connaît pas le coût de sa rivale ; au poker, on ne voit pas la carte d'en face.
+On représente cela par un joueur fictif, la **Nature**, qui tire d'abord le **type** de
+chacun avec des probabilités connues de tous. Chacun voit son type, pas celui des autres.
+
+Une conséquence surprend toujours : une stratégie dit quoi faire **pour chaque type
+possible**, même si le joueur sait très bien quel est le sien. Pourquoi ? Parce que
+l'adversaire, lui, ne le sait pas. Pour répondre, il doit savoir ce que vous feriez dans
+chaque cas.
+
+## Méthode : un équilibre de Nash bayésien en cinq gestes
+
+1. **Qui sait quoi ?** Écrivez les types, leurs probabilités, et qui observe quoi.
+2. **Comptez les stratégies.** Deux types et deux actions font $2\times2=4$ stratégies,
+   pas 2.
+3. **Traitez le joueur informé type par type.** Chaque type maximise son propre gain.
+4. **Traitez le joueur non informé en espérance.** Il pondère chaque type par sa
+   probabilité.
+5. **Résolvez ensemble**, puis écrivez l'équilibre complet : une action (ou une quantité,
+   un prix) **pour chaque type**, plus celle du joueur non informé.
+
+Deux raccourcis qui font gagner du temps :
+
+- **Cherchez d'abord une stratégie dominée chez un type.** Si un type a toujours intérêt à
+  jouer la même chose, la moitié du problème disparaît.
+- **Jeux à deux types et deux actions** : on peut tout mettre dans une matrice $4\times2$
+  de gains espérés, puis éliminer et souligner comme d'habitude.
+
+### Quand les choix sont continus (prix, quantités)
+
+On écrit **une condition du premier ordre par type**, et une pour le joueur non informé, où
+apparaît la **moyenne** des choix de l'autre. L'astuce : prenez l'espérance des meilleures
+réponses du joueur informé. Vous n'avez alors plus que deux équations à deux inconnues ;
+vous revenez aux types à la fin.
+
+### Mélanger : pour qui calcule-t-on ?
+
+Pour trouver **votre** probabilité, écrivez que **l'autre** est indifférent. Votre mélange
+sert à l'empêcher d'exploiter une habitude ; ce sont ses gains qui le fixent, pas les vôtres.
+Et un mélange n'est presque jamais 50/50 : calculez-le.
+
+## Les aides du TD 3
+
+### Exercice 1. Le poker
+
+::: {.callout-note collapse="true"}
+## Aide 1 : par où commencer
+Dessinez la Nature en haut, puis le joueur 1. Reliez par un pointillé les deux nœuds du
+joueur 2 : il ne sait pas lequel il occupe. Listez les quatre stratégies du joueur 1 sous la
+forme (avec l'as, avec le roi).
+:::
+
+::: {.callout-note collapse="true"}
+## Aide 2 : ce qu'il faut calculer
+Remplissez la matrice $4\times2$ avec les gains **espérés**. Deux lignes sont dominées.
+Dans le $2\times2$ restant, vérifiez qu'il n'y a aucun équilibre pur, puis écrivez les deux
+indifférences.
+:::
+
+**Vérifiez.** Le jeu est à somme nulle : les deux gains d'équilibre doivent être opposés.
+**Comprenez.** Demandez-vous ce que ferait le joueur 2 si le joueur 1 ne misait jamais avec
+le roi. C'est toute la raison du bluff.
+
+### Exercice 2. Le paramètre $p$
+
+::: {.callout-note collapse="true"}
+## Aide 1 : par où commencer
+Ne regardez pas le joueur 2 tout de suite. Comparez $x'$ et $y'$ pour le type bas, colonne
+par colonne.
+:::
+
+::: {.callout-note collapse="true"}
+## Aide 2 : pour tous les $p$
+Notez $s$ la probabilité que le type haut joue $x$ et $q$ celle de $a$. Écrivez le gain du
+joueur 2 sous $a$ et sous $b$ en fonction de $p$ et $s$. Essayez ensuite les deux réponses
+pures du joueur 2 et regardez pour quels $p$ chacune **se confirme**. Là où aucune ne tient,
+il faut mélanger.
+:::
+
+**Vérifiez.** Dessinez un axe pour $p$ : vos régions doivent le couvrir entièrement, sans
+trou. Les valeurs frontières méritent une ligne à part.
+
+### Exercices 3 et 4. Cournot et Bertrand
+
+::: {.callout-note collapse="true"}
+## Aide 1 : par où commencer
+Combien d'inconnues ? Trois : le choix de la firme non informée et un choix par type de
+l'autre. Il vous faut donc trois équations.
+:::
+
+::: {.callout-note collapse="true"}
+## Aide 2 : la firme non informée
+Elle maximise son **espérance** de profit. Comme la demande est linéaire, seule la moyenne
+du choix adverse apparaît dans sa condition du premier ordre.
+:::
+
+**Vérifiez.** Si les deux types ont le même coût, vous devez retrouver le duopole habituel.
+**Comprenez.** Comparez chaque type à l'information complète : qui gagne à ce que son coût
+soit caché ? Attention, un profit moyen plus élevé que « au coût moyen » ne mesure pas à lui
+seul la valeur du secret. Le bon comparateur est le jeu où le coût est public.
+
+### Exercice 5. D'où viennent les mélanges
+
+::: {.callout-note collapse="true"}
+## Aide 1 : par où commencer
+Une stratégie à seuil (« Opéra si $t_A>a$ ») se traduit par une probabilité : quelle est la
+chance qu'un tirage uniforme sur $[0,x]$ dépasse $a$ ?
+:::
+
+::: {.callout-note collapse="true"}
+## Aide 2 : trouver le seuil
+Au seuil, le joueur est indifférent. Écrivez ses deux gains espérés pour son type $t_A$,
+égalisez, et isolez $t_A$. Faites pareil pour $B$, puis utilisez la symétrie.
+:::
+
+**Comprenez.** Quand $x$ devient très petit, comparez la probabilité obtenue à celle de
+l'équilibre mixte de la bataille des sexes ordinaire. C'est le point de tout l'exercice.
+
+## Méthode pour les partiels blancs
+
+### Jeux 2×2 et coordination
+
+- Soulignez les meilleures réponses avant tout calcul.
+- « Quel gain une stratégie garantit-elle ? » : prenez le **pire** cas de chaque ligne.
+- Une correspondance de meilleure réponse se donne en trois morceaux : au-dessus du seuil,
+  au-dessous, et **au seuil**, où toute probabilité convient.
+
+### Jeux répétés
+
+Écrivez toujours deux flux : ce qu'on touche en **coopérant**, ce qu'on touche en
+**déviant** (le gain d'un soir, puis la punition). La coopération tient si le premier vaut au
+moins le second.
+
+- N'apprenez pas un seuil par cœur : il change avec les gains.
+- Punition de durée limitée : après la punition, les deux flux sont identiques. Ne comparez
+  que les périodes où ils diffèrent.
+- **Crédibilité** : il faut dire pourquoi personne n'a intérêt à tricher pendant la
+  punition elle-même. Une phrase, souvent oubliée, qui vaut des points.
+
+::: {.callout-note collapse="true"}
+## Aide : punition de deux périodes
+Comparez trois périodes seulement : aujourd'hui et les deux soirs de punition. Vous obtenez
+une inéquation du second degré en $\delta$.
+:::
+
+### Aléa moral (le principal n'observe pas l'effort)
+
+Remontez l'arbre : **effort**, puis **acceptation**, puis **choix du contrat**.
+
+- **Incitation** : l'effort demandé rapporte au moins autant que l'autre à l'agent.
+- **Participation** : accepter rapporte au moins autant que refuser.
+- Avec une utilité $\sqrt w$, posez $u=\sqrt w$ : les contraintes deviennent linéaires. À la
+  fin, repassez aux salaires : $w=u^2$.
+- Ne supposez pas qu'une contrainte est saturée : vérifiez-le. Un salaire qui ne peut pas
+  être négatif peut laisser de l'argent à l'agent.
+
+::: {.callout-note collapse="true"}
+## Aide : quel profit rémunérer ?
+Pour chaque résultat, divisez sa probabilité avec effort par sa probabilité sans effort.
+Plus ce rapport est grand, plus le résultat « prouve » l'effort.
+:::
+
+### Dissuasion à l'entrée
+
+1. Résolvez d'abord ce que fait l'entrant pour **n'importe quel** $q_1$.
+2. Trouvez la quantité à partir de laquelle il reste dehors.
+3. Comparez pour l'installée : **laisser entrer** ou **bloquer**.
+4. Donnez la stratégie de l'entrant pour tous les $q_1$, pas seulement l'issue.
+
+::: {.callout-note collapse="true"}
+## Aide : dissuader est-il rentable ?
+Si la quantité qui bloque dépasse la quantité de monopole, le profit de blocage **décroît**
+ensuite avec $q_1$ : l'installée ne produit donc pas plus que nécessaire.
+:::
+
+### Contrôle et fraude
+
+Aucun équilibre pur : chaque probabilité rend **l'autre** indifférent. Avant d'interpréter un
+changement (une amende plus lourde), regardez **dans le gain de qui** il apparaît.
+
+Avec des contribuables « civiques », seul l'autre type choisit. Calculez la part de fraude
+dans **toute** la population, et vérifiez que la probabilité trouvée reste entre 0 et 1 :
+sinon, vous êtes dans un autre cas.
+
+## Avant de rendre la copie
+
+- L'équilibre est-il un **profil complet** (tous les joueurs, tous les types, tous les
+  nœuds) ?
+- Vos probabilités sont-elles entre 0 et 1, vos quantités et vos prix positifs ?
+- Avez-vous essayé une **déviation** pour contrôler la réponse ?
+- Chaque résultat est-il suivi d'**une phrase** qui dit ce qu'il signifie ?
+
+Pour revoir les bases : [jeux simultanés](simultane.qmd) et
+[jeux séquentiels](sequentiel.qmd).

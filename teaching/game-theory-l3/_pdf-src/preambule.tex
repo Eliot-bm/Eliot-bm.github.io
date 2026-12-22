@@ -10,7 +10,6 @@
 \usepackage{enumitem}
 \usepackage{booktabs}
 \usepackage{xcolor}
-\usepackage{tcolorbox}
 \usepackage{titlesec}
 
 % Couleurs de _brand.yml (texte seulement : ink, indigo, crimson-ink).
@@ -41,8 +40,13 @@
   {\large\itshape #3\par}
   \vspace{.5em}\hrule\vspace{.6em}}
 
+% tcolorbox sert seulement au cadre "resultat" des problemes : facultatif.
+\IfFileExists{tcolorbox.sty}{%
+\usepackage{tcolorbox}
 \newtcolorbox{resultat}{colback=white,colframe=indigo,boxrule=.6pt,arc=0pt,
   left=.6em,right=.6em,top=.4em,bottom=.4em}
+}{%
+\newenvironment{resultat}{\begin{quote}}{\end{quote}}}
 
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\ie}{c'est-à-dire}
